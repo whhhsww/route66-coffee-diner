@@ -633,3 +633,21 @@
     btn.setAttribute('aria-label', v.muted ? 'Увімкнути звук' : 'Вимкнути звук');
   });
 })();
+
+/* ---------- відео закладу фоном за меню: вантажиться і грає, лише коли меню на екрані ---------- */
+(function () {
+  'use strict';
+  const v = document.getElementById('menuBg'), sec = document.getElementById('menu');
+  if (!v || !sec) return;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (saveData || reduce) return;
+  let loaded = false;
+  v.addEventListener('playing', () => v.classList.add('on'));
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting) {
+      if (!loaded) { v.src = v.dataset.src; loaded = true; }
+      v.play().catch(() => {});
+    } else if (loaded) v.pause();
+  }, { rootMargin: '300px 0px' }).observe(sec);
+})();
