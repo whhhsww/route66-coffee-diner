@@ -44,6 +44,10 @@ for (const page of ['index.html', 'admin.html']) {
   if (!fs.existsSync(p)) continue;
   let html = fs.readFileSync(p, 'utf8');
   html = html.replace(/((?:href|src|poster)="(?!https?:|\/\/|#|data:)[^"?#]+\.(?:css|js|svg|png|jpg|mp4))(?:\?v=[^"]*)?"/g, `$1?v=${STAMP}"`);
+  // Сама сторінка теж кешується до 10 хв. Перевіряємо актуальну версію на сервері
+  // і, якщо сторінка застаріла, перезавантажуємо її з новою адресою (?v=...).
+  const guard = `<script>(function(){var V='${STAMP}';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;var u=new URL(location.href);if(u.searchParams.get('v')===t)return;u.searchParams.set('v',t);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>`;
+  html = html.replace('</head>', guard + '\n</head>');
   fs.writeFileSync(p, html);
 }
 // те саме для адрес, які підставляє JavaScript (логотип у QR, відео в 3D-панелі)
@@ -54,6 +58,7 @@ for (const js of ['js/app.js', 'js/hero-panels.js']) {
   code = code.replace(/'(assets\/[^'?]+\.(?:svg|mp4|jpg))(?:\?v=[^']*)?'/g, `'$1?v=${STAMP}'`);
   fs.writeFileSync(p, code);
 }
+fs.writeFileSync(path.join(OUT, 'version.txt'), STAMP + '\n');
 console.log('Мітка версії:', STAMP);
 console.log('Зібрано у _site/');
 
