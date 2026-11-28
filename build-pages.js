@@ -35,6 +35,26 @@ for (const f of SKIP) fs.rmSync(path.join(OUT, f), { force: true });
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 for (const f of ['menu.json', 'settings.json']) fs.copyFileSync(path.join(ROOT, 'data', f), path.join(OUT, 'data', f));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+
+// Мітка версії: GitHub Pages дозволяє браузеру 10 хв тримати старі файли.
+// Нова мітка в адресах CSS/JS/SVG/відео змушує браузер одразу брати свіжі.
+const STAMP = Date.now().toString(36);
+for (const page of ['index.html', 'admin.html']) {
+  const p = path.join(OUT, page);
+  if (!fs.existsSync(p)) continue;
+  let html = fs.readFileSync(p, 'utf8');
+  html = html.replace(/((?:href|src|poster)="(?!https?:|\/\/|#|data:)[^"?#]+\.(?:css|js|svg|png|jpg|mp4))(?:\?v=[^"]*)?"/g, `$1?v=${STAMP}"`);
+  fs.writeFileSync(p, html);
+}
+// те саме для адрес, які підставляє JavaScript (логотип у QR, відео в 3D-панелі)
+for (const js of ['js/app.js', 'js/hero-panels.js']) {
+  const p = path.join(OUT, js);
+  if (!fs.existsSync(p)) continue;
+  let code = fs.readFileSync(p, 'utf8');
+  code = code.replace(/'(assets\/[^'?]+\.(?:svg|mp4|jpg))(?:\?v=[^']*)?'/g, `'$1?v=${STAMP}'`);
+  fs.writeFileSync(p, code);
+}
+console.log('Мітка версії:', STAMP);
 console.log('Зібрано у _site/');
 
 if (PUBLISH) {
