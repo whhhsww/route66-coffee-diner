@@ -420,3 +420,33 @@ body.editing { padding-bottom: 110px; }
 /* ледь помітне кінозерно поверх сцени */
 .hero-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* =====================  РЕТРО-ЗНАЧКИ І ФІРМОВИЙ СТИЛЬ  ===================== */
+:root { --retro-red: #b5212b; --retro-navy: #1f2c5c; --retro-cream: #f3e6c6; }
+.hero-badge { background: var(--retro-red); border-color: var(--retro-cream); color: var(--retro-cream); box-shadow: 0 4px 0 rgba(0,0,0,.3); }
+.hero-badge span { color: #fff; }
+.f-badge { width: 76px; height: 76px; flex: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.3)); transition: transform .3s; }
+.features li:hover .f-badge { transform: rotate(-10deg) scale(1.06); }
+.style { background: var(--retro-cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 22l2.4 5 5.6.6-4.2 3.8 1.2 5.5-5-2.9-5 2.9 1.2-5.5-4.2-3.8 5.6-.6z' fill='%23b5212b' fill-opacity='.07'/%3E%3C/svg%3E"); border-top: 6px solid var(--retro-red); border-bottom: 6px solid var(--retro-navy); }
+.style-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+.style h2 { font-size: clamp(34px, 4.6vw, 54px); text-transform: uppercase; margin: 6px 0 14px; color: var(--retro-navy); }
+.style .kicker { color: var(--retro-red); }
+.style-lead { color: var(--ink-2); font-size: 17px; margin: 0 0 26px; }
+.tin-sign { margin: 0; justify-self: center; max-width: 380px; transform: rotate(-3deg); transition: transform .4s; filter: drop-shadow(0 24px 30px rgba(60,25,5,.35)); }
+.tin-sign:hover { transform: rotate(0) scale(1.02); }
+.tin-sign img { width: 100%; height: auto; }
+.cups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.cups figure { margin: 0; text-align: center; }
+.cups img { width: 100%; height: auto; transition: transform .35s; }
+.cups figure:hover img { transform: translateY(-8px) rotate(-2deg); }
+.cups figcaption { font: 600 15px/1 var(--f-head); text-transform: uppercase; letter-spacing: .08em; color: var(--retro-red); margin-top: 6px; }
+@media (max-width: 960px) {
+  .style-grid { grid-template-columns: 1fr; gap: 36px; }
+  .tin-sign { max-width: 300px; }
+}
+@media (max-width: 560px) {
+  .cups { gap: 6px; }
+  .cups figcaption { font-size: 12px; }
+  .features li { align-items: center; }
+  .f-badge { width: 60px; height: 60px; }
+}

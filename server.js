@@ -181,7 +181,7 @@ function serveStatic(req, res, pathname) {
       res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${start}-${end}/${st.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1 });
       return fs.createReadStream(file, { start, end }).pipe(res);
     }
-    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes', 'Cache-Control': type.startsWith('text/') ? 'no-cache' : 'public, max-age=86400' });
+    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes', 'Cache-Control': (type.startsWith('text/') || type.includes('svg')) ? 'no-cache' : 'public, max-age=86400' });
     fs.createReadStream(file).pipe(res);
   });
 }
