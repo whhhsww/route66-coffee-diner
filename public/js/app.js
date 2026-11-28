@@ -239,7 +239,14 @@
     catObs = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const id = e.target.id.slice(4);
-      $$('.chip').forEach(c => { const on = c.dataset.cat === id; c.classList.toggle('active', on); if (on) c.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
+      // гортаємо лише смужку категорій вбік — не всю сторінку (scrollIntoView смикав сторінку і гальмував прокрутку)
+      const bar = $('#chips');
+      $$('.chip').forEach(c => {
+        const on = c.dataset.cat === id;
+        if (c.classList.contains('active') === on) return;
+        c.classList.toggle('active', on);
+        if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: c.offsetLeft - (bar.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+      });
     }), { rootMargin: '-30% 0px -60% 0px' });
     $$('.cat').forEach(c => catObs.observe(c));
   }

@@ -667,3 +667,11 @@ body.editing { padding-bottom: 110px; }
   .topbar { background: #fff; }
   .now-showing { background: rgba(28,20,16,.82); }
 }
+
+/* телефон: легша прокрутка меню поверх відео — без тіней тексту, відео на окремому шарі */
+.menu-bg { transform: translateZ(0); }
+@media (max-width: 900px) {
+  .menu .cat { background: rgba(255,255,255,.7); }
+  .menu .item-name, .menu .item-desc, .menu .ask, .menu .item-price, .menu .sec-sub { text-shadow: none; }
+  .menu .chip, .menu .item-img { box-shadow: none; }
+}
