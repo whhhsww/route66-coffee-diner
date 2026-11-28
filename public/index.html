@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Route 66 Coffee Diner — кава, десерти, хот-доги</title>
   <meta name="description" content="Route 66 Coffee Diner — американський дайнер: кава, холодні напої, десерти, хот-доги. Меню з цінами, відгуки гостей, QR-код.">
-  <meta name="theme-color" content="#b84a0e">
+  <meta name="theme-color" content="#b5212b">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,13 +31,12 @@
   </header>
 
   <section class="hero" id="top">
-    <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
+    <video class="hero-bg" id="heroBg" src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="hero-shade"></div>
-    <a class="now-showing" id="nowShowing" href="#menu" hidden>
-      <span class="ns-k">На екрані</span>
-      <b class="ns-name"></b>
-      <span class="ns-price"></span>
-    </a>
+    <figure class="hero-reel">
+      <video id="heroReel" src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Відео з Route 66 Coffee Diner"></video>
+      <figcaption><a href="https://www.instagram.com/p/DZ70tHPt7Hi/" target="_blank" rel="noopener">▶ Дивитись в Instagram</a></figcaption>
+    </figure>
     <div class="hero-inner">
       <div class="hero-badge"><span>★</span> Американський дайнер <span>★</span></div>
       <h1><span class="h-route">Route 66</span><span class="h-script">Coffee Diner</span></h1>
@@ -86,11 +85,16 @@
   <!-- ПРО НАС -->
   <section class="section about" id="about">
     <div class="wrap about-grid">
-      <div>
+      <div class="about-text">
         <span class="kicker kicker-light">Про нас</span>
         <h2>Дух великої дороги у кожній чашці</h2>
         <p id="aboutText"></p>
         <a class="btn btn-light" href="#contacts">Як нас знайти</a>
+      </div>
+      <div class="about-video">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZ70tHPt7Hi/?utm_source=ig_embed" data-instgrm-version="14">
+          <a href="https://www.instagram.com/p/DZ70tHPt7Hi/" target="_blank" rel="noopener">Дивитись відео Route 66 в Instagram</a>
+        </blockquote>
       </div>
       <ul class="features">
         <li><img class="f-badge" src="assets/retro/badge-coffee.svg" alt="" width="76" height="76"><div><h3>Свіжа кава</h3><p>Еспресо, фільтр і авторські лате — від класики до Убе та Сінабону.</p></div></li>
@@ -290,7 +294,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
-  <script src="js/hero-panels.js"></script>
   <script src="js/app.js"></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
