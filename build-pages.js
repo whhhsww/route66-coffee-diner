@@ -9,7 +9,7 @@ const { execSync } = require('child_process');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, '_site');
-const SKIP = ['api.php', '.htaccess', 'admin.html', 'css/admin.css', 'js/admin.js'];
+const SKIP = ['api.php', '.htaccess'];
 const PUBLISH = process.argv.includes('--publish');
 
 // Власник міняє меню прямо на сайті — ці зміни комітяться в гілку gh-pages.

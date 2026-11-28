@@ -605,3 +605,7 @@ body.editing { padding-bottom: 110px; }
 
 /* «Coffee Diner» у шапці — тим самим червоним */
 .topbar .brand-text i { color: #941e27; }
+
+/* відповідь закладу на відгук */
+.review-reply { margin-top: 12px; padding: 10px 14px; background: var(--cream); border-left: 4px solid #941e27; border-radius: 8px; font-size: 14px; color: var(--ink-2); }
+.review-reply b { color: #941e27; font-weight: 700; }

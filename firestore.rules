@@ -1,0 +1,50 @@
+rules_version = '2';
+// Правила захисту бази Route 66 Coffee Diner
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // адміністратор — користувач, якого власник проекту позначив у колекції admins
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // меню і налаштування сайту: читають усі, змінює лише адміністратор
+    match /site/{doc} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.size() < 900 * 1024;
+    }
+
+    // відгуки гостей: видно всім одразу; бот-фільтр — перевірка вмісту на боці бази
+    match /reviews/{id} {
+      allow read: if isAdmin() || resource.data.hidden == false;
+
+      allow create: if request.resource.data.keys().hasOnly(['name', 'rating', 'text', 'createdAt', 'hidden'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 40
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 5 && request.resource.data.text.size() <= 600
+        && !request.resource.data.text.lower().matches('.*(https?://|www[.]|[.](com|ru|net|org|xyz|top)/).*')
+        && !request.resource.data.name.lower().matches('.*(https?://|www[.]).*')
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.hidden == false
+        && request.resource.data.createdAt == request.time;
+
+      // приховати, відповісти чи видалити може лише адміністратор
+      allow update, delete: if isAdmin();
+    }
+
+    // список адміністраторів: бачить лише сам адміністратор, змінює тільки власник проекту (через консоль)
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // усе інше заборонено
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

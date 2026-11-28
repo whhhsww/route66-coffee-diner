@@ -223,6 +223,7 @@
       <img src="assets/logo.svg?v=5" alt="" width="56" height="61">
       <h3>Вхід для власника</h3>
       <p id="loginHint">Після входу можна змінювати меню, ціни, тексти та відгуки прямо на сайті.</p>
+      <input type="email" id="ownerEmail" placeholder="Пошта" autocomplete="username" hidden>
       <input type="password" id="ownerPw" placeholder="Пароль" autocomplete="current-password">
       <div class="gh-login" id="ghLogin" hidden>
         <p>Ця версія сайту зберігає зміни прямо на GitHub. Увійдіть зі своїм ключем доступу GitHub.</p>
@@ -251,6 +252,7 @@
       <button class="eb-btn" id="ebSettings" type="button">⚙ Контакти<span class="d-only"> і тексти</span></button>
       <button class="eb-btn" id="ebPassword" type="button">🔑 Пароль</button>
       <button class="eb-btn eb-save" id="ebSave" type="button" disabled>Зберегти<span class="d-only"> зміни</span></button>
+      <a class="eb-btn" href="admin.html">🛠 Адмінка</a>
       <button class="eb-btn" id="ebExit" type="button">Вийти</button>
     </div>
   </div>
@@ -294,6 +296,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
   <script src="js/hero-panels.js"></script>
+  <script type="module" src="js/fb.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

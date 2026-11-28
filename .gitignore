@@ -5,3 +5,5 @@ data/*.tmp
 .claude/
 _site/
 node_modules/
+firebase-debug.log
+.firebase/

@@ -16,6 +16,17 @@
   // Статична версія (GitHub Pages): сервера немає — читаємо JSON-файли напряму,
   // відгуки й редагування вимикаються.
   let STATIC = false;
+  // Firebase: база меню/відгуків і вхід адміністратора (js/fb.js). Якщо недоступний — працюємо як раніше.
+  let FB = null;
+  function waitFB(ms = 6000) {
+    if ('R66FB' in window) return Promise.resolve(window.R66FB);
+    return new Promise(res => {
+      const t = setTimeout(() => res(window.R66FB || null), ms);
+      window.addEventListener('r66:fb-ready', () => { clearTimeout(t); res(window.R66FB || null); }, { once: true });
+    });
+  }
+  const cacheGet = k => { try { return JSON.parse(localStorage.getItem('r66c_' + k)); } catch (e) { return null; } };
+  const cacheSet = (k, v) => { try { localStorage.setItem('r66c_' + k, JSON.stringify(v)); } catch (e) {} };
   const STATIC_FILES = { menu: 'data/menu.json', settings: 'data/settings.json', reviews: null };
   async function load(path) {
     if (!STATIC) {
@@ -67,8 +78,8 @@
     const { sha } = await gh('/contents/' + f + '?ref=' + GH_BRANCH);
     await gh('/contents/' + f, { method: 'PUT', body: JSON.stringify({ message, content: b64enc(JSON.stringify(value, null, 2) + '\n'), sha, branch: GH_BRANCH }) });
   }
-  const saveFile = (path, f, value, msg) => STATIC ? ghWrite(f, value, msg) : api(path, 'PUT', value);
-  const savedText = () => STATIC ? 'Збережено ✓ Сайт оновиться приблизно за 1 хвилину' : 'Збережено ✓ Гості вже бачать зміни';
+  const saveFile = (path, f, value, msg) => FB ? FB.saveSite(path, value).catch(e => { throw new Error(FB.errorText(e)); }) : STATIC ? ghWrite(f, value, msg) : api(path, 'PUT', value);
+  const savedText = () => (STATIC && !FB) ? 'Збережено ✓ Сайт оновиться приблизно за 1 хвилину' : 'Збережено ✓ Гості вже бачать зміни';
 
   let toastT;
   function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => (t.className = 'toast'), 3000); }
@@ -102,6 +113,12 @@
   /* ---------- налаштування ---------- */
   function link(v, base) { v = String(v).trim(); return /^https?:\/\//i.test(v) ? v : base + v.replace(/^@/, ''); }
   function applySettings() {
+    const sec = settings.sections || {};
+    ['about', 'style', 'reviews', 'qr'].forEach(k => {
+      const off = sec[k] === false, el = document.getElementById(k);
+      if (el && !(k === 'reviews' && STATIC && !FB)) el.hidden = off;
+      $$('a[href="#' + k + '"]').forEach(a => { if (!(k === 'reviews' && STATIC && !FB)) a.hidden = off; });
+    });
     const s = settings;
     $('#heroTag').textContent = s.tagline || '';
     $('#footTag').textContent = s.tagline || '';
@@ -322,11 +339,23 @@
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(m); });
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal').forEach(closeModal); });
-  $('#ownerLogin').addEventListener('click', () => (editing ? toast('Ви вже в режимі редагування') : openModal('#loginModal')));
+  $('#ownerLogin').addEventListener('click', async () => {
+    if (editing) return toast('Ви вже в режимі редагування');
+    if (FB && FB.user() && await FB.isAdmin()) return enterEdit();
+    openModal('#loginModal');
+  });
   $('#loginForm').addEventListener('submit', async e => {
     e.preventDefault(); $('#loginErr').textContent = '';
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
     try {
+      if (FB) {
+        const email = $('#ownerEmail').value.trim(), pass = $('#ownerPw').value;
+        if (!email || !pass) throw new Error('Введіть пошту і пароль');
+        try { await FB.login(email, pass); } catch (er) { throw new Error(FB.errorText(er)); }
+        if (!(await FB.isAdmin())) { await FB.logout(); throw new Error('Цей акаунт не має прав адміністратора'); }
+        $('#ownerPw').value = ''; closeModal($('#loginModal'));
+        await enterEdit(); btn.disabled = false; return;
+      }
       if (STATIC) {
         const t = $('#ghToken').value.trim();
         if (!t) throw new Error('Вставте ключ GitHub');
@@ -348,9 +377,14 @@
     editing = true; document.body.classList.add('editing');
     $('#editBar').hidden = false; $('#editTools').hidden = false; $('#menuSearch').closest('.menu-tools').hidden = true;
     try {
-      if (STATIC) { [menu, settings] = await Promise.all([ghRead('data/menu.json'), ghRead('data/settings.json')]); reviews = []; applySettings(); }
+      if (FB) {
+        const [m2, s2, r2] = await Promise.all([FB.getSite('menu'), FB.getSite('settings'), FB.reviews(true)]);
+        if (m2) menu = m2; if (s2) { settings = s2; applySettings(); }
+        reviews = r2;
+      }
+      else if (STATIC) { [menu, settings] = await Promise.all([ghRead('data/menu.json'), ghRead('data/settings.json')]); reviews = []; applySettings(); }
       else [menu, reviews] = await Promise.all([api('menu'), api('reviews?all=1')]);
-    } catch (err) { toast(err.message, true); if (STATIC) { exitEdit(); return; } }
+    } catch (err) { toast(FB ? FB.errorText(err) : err.message, true); if (STATIC || FB) { exitEdit(); return; } }
     setDirty(false); renderMenu(); renderReviews();
     document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
   }
@@ -359,7 +393,10 @@
     if (STATIC) { ghToken = null; lsSet('r66gh', null); store.set('r66gh', null); }
     document.body.classList.remove('editing');
     $('#editBar').hidden = true; $('#editTools').hidden = true; $('#menuSearch').closest('.menu-tools').hidden = false;
-    try { if (STATIC) menu = await load('menu'); else [menu, reviews] = await Promise.all([api('menu'), api('reviews')]); } catch (e) {}
+    try {
+      if (FB) { await FB.logout(); reviews = await FB.reviews(false); }
+      else if (STATIC) menu = await load('menu'); else [menu, reviews] = await Promise.all([api('menu'), api('reviews')]);
+    } catch (e) {}
     dirty = false; renderMenu(); renderReviews();
     if (silent === true) openModal('#loginModal');
   }
@@ -383,7 +420,14 @@
     try { await saveFile('settings', 'data/settings.json', next, 'Налаштування: зміни через сайт'); settings = next; applySettings(); closeModal($('#settingsModal')); toast(savedText()); }
     catch (err) { toast(err.message, true); }
   });
-  $('#ebPassword').addEventListener('click', () => openModal('#pwModal'));
+  $('#ebPassword').addEventListener('click', async () => {
+    if (FB && FB.user()) {
+      try { await FB.resetPassword(FB.user().email); toast('Лист для зміни пароля надіслано на ' + FB.user().email); }
+      catch (e) { toast(FB.errorText(e), true); }
+      return;
+    }
+    openModal('#pwModal');
+  });
   $('#pwForm').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target;
     if (f.new.value !== f.new2.value) return toast('Нові паролі не збігаються', true);
@@ -410,7 +454,8 @@
       <article class="review${r.hidden ? ' is-off' : ''}" data-id="${esc(r.id)}"><div class="review-top"><span class="avatar">${esc((r.name || '?').trim().charAt(0).toUpperCase())}</span>
       <div><div class="review-name">${esc(r.name)}${r.hidden ? ' <span class="e-off-tag">прихований</span>' : ''}</div><div class="review-date">${fmtDate(r.date)}</div></div>
       <span class="review-stars" aria-label="Оцінка ${r.rating} з 5">${stars(r.rating)}</span></div><p>${esc(r.text)}</p>
-      ${editing ? `<div class="r-ctl"><button class="btn btn-outline btn-sm" data-rev="toggle">${r.hidden ? 'Опублікувати' : 'Сховати'}</button><button class="btn btn-outline btn-sm" data-rev="del">Видалити</button></div>` : ''}
+      ${r.reply ? `<div class="review-reply"><b>Route 66 відповідає:</b> ${esc(r.reply)}</div>` : ''}
+      ${editing ? `<div class="r-ctl">${FB ? '<button class="btn btn-outline btn-sm" data-rev="reply">Відповісти</button>' : ''}<button class="btn btn-outline btn-sm" data-rev="toggle">${r.hidden ? 'Опублікувати' : 'Сховати'}</button><button class="btn btn-outline btn-sm" data-rev="del">Видалити</button></div>` : ''}
       </article>`).join('')
       : '<div class="no-reviews"><b>Ваш відгук може бути першим</b>Розкажіть, як вам кава та атмосфера Route 66.</div>';
     $('#moreReviews').hidden = editing || n <= shown;
@@ -420,6 +465,19 @@
     const b = e.target.closest('[data-rev]'); if (!b || !editing) return;
     const id = b.closest('.review').dataset.id, r = reviews.find(x => x.id === id);
     try {
+      if (FB) {
+        if (b.dataset.rev === 'reply') {
+          const t = prompt('Відповідь закладу на відгук «' + r.name + '» (порожньо — прибрати відповідь):', r.reply || '');
+          if (t === null) return;
+          await FB.setReview(id, { reply: t.trim().slice(0, 600) }); r.reply = t.trim().slice(0, 600); toast('Відповідь збережено');
+        } else if (b.dataset.rev === 'del') {
+          if (!confirm(`Видалити відгук від «${r.name}» назавжди?`)) return;
+          await FB.deleteReview(id); reviews = reviews.filter(x => x.id !== id); toast('Відгук видалено');
+        } else {
+          await FB.setReview(id, { hidden: !r.hidden }); r.hidden = !r.hidden; toast(r.hidden ? 'Відгук приховано' : 'Відгук опубліковано');
+        }
+        renderReviews(); return;
+      }
       if (b.dataset.rev === 'del') {
         if (!confirm(`Видалити відгук від «${r.name}» назавжди?`)) return;
         await api('reviews/' + id, 'DELETE'); reviews = reviews.filter(x => x.id !== id); toast('Відгук видалено');
@@ -429,6 +487,9 @@
       renderReviews();
     } catch (err) { toast(err.message, true); }
   });
+  // момент, коли гість уперше побачив форму: бот, що надсилає миттєво, відсіюється
+  let formSeenAt = Date.now(), formSeen = false;
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !formSeen) { formSeen = true; formSeenAt = Date.now(); } }, { threshold: .2 }).observe($('#reviewForm'));
   $('#reviewForm').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, msg = $('#reviewMsg'), btn = f.querySelector('button');
@@ -437,7 +498,24 @@
     if (data.name.length < 2) return (msg.textContent = 'Вкажіть, будь ласка, імʼя.');
     if (!data.rating) return (msg.textContent = 'Поставте оцінку зірочками.');
     if (data.text.length < 5) return (msg.textContent = 'Напишіть кілька слів про ваш візит.');
+    // захист від ботів: пастка, «людський» час заповнення, частота, посилання
+    if (data.website) { f.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Дякуємо за відгук! ❤'; return; }
+    if (Date.now() - formSeenAt < 4000) return (msg.textContent = 'Зачекайте кілька секунд і надішліть ще раз.');
+    const lastSent = +(cacheGet('lastReview') || 0);
+    if (Date.now() - lastSent < 60000) return (msg.textContent = 'Відгук уже надіслано. Наступний — через хвилину.');
+    if (/(https?:\/\/|www\.)/i.test(data.text + ' ' + data.name)) return (msg.textContent = 'Посилання у відгуках не дозволені.');
     btn.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Надсилаємо…';
+    if (FB) {
+      try {
+        await FB.addReview(data); cacheSet('lastReview', Date.now());
+        f.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Дякуємо за відгук! ❤ Його вже бачать усі.';
+        // одразу показуємо відгук у списку, навіть якщо перечитати базу не вдасться
+        reviews.unshift({ id: 'new' + Date.now(), name: data.name, rating: data.rating, text: data.text, hidden: false, date: new Date().toISOString() });
+        renderReviews();
+        FB.reviews(editing).then(list => { reviews = list; renderReviews(); }).catch(() => {});
+      } catch (err) { msg.className = 'form-msg err'; msg.textContent = FB.errorText(err); }
+      btn.disabled = false; return;
+    }
     try {
       const r = await api('reviews', 'POST', data);
       f.reset(); msg.className = 'form-msg ok';
@@ -490,10 +568,23 @@
 
   /* ---------- старт ---------- */
   (async () => {
-    // спершу меню — воно ж визначає, чи є сервер (STATIC)
-    const [m] = await Promise.allSettled([load('menu')]);
-    const [s, r] = await Promise.allSettled([load('settings'), load('reviews')]);
-    if (STATIC) {
+    FB = await waitFB();
+    let m, s, r;
+    if (FB) {
+      // меню і налаштування з бази; якщо база недоступна — з кешу браузера, потім із файлів сайту
+      const get = async name => {
+        try { const v = await FB.getSite(name); if (v) { cacheSet(name, v); return v; } } catch (e) { const c = cacheGet(name); if (c) return c; }
+        return load(name);
+      };
+      [m, s, r] = await Promise.allSettled([get('menu'), get('settings'), FB.reviews(false)]);
+      $('#ownerEmail').hidden = false; $('#ownerPw').hidden = false; $('#ghLogin').hidden = true;
+      $('#loginHint').textContent = 'Увійдіть поштою і паролем адміністратора.';
+    } else {
+      // спершу меню — воно ж визначає, чи є сервер (STATIC)
+      [m] = await Promise.allSettled([load('menu')]);
+      [s, r] = await Promise.allSettled([load('settings'), load('reviews')]);
+    }
+    if (STATIC && !FB) {
       // без сервера відгуки не зберегти — ховаємо все, що з ними повʼязано
       ['#reviews', '#heroRating', '#ebPassword', '#ownerPw', '#loginHint'].forEach(s => ($(s).hidden = true));
       $$('a[href="#reviews"], .qchip[data-target="#reviews"]').forEach(a => (a.hidden = true));
@@ -505,7 +596,14 @@
     else $('#menuList').innerHTML = '<p class="loading">Не вдалося завантажити меню. Оновіть сторінку.</p>';
     if (r.status === 'fulfilled') reviews = r.value;
     applySettings(); renderMenu(); renderReviews();
-    if (STATIC) {
+    if (FB) {
+      if (/^#(admin|owner)$/.test(location.hash)) {
+        history.replaceState(null, '', location.pathname);
+        const u = await new Promise(res => { const off = FB.onAuth(x => { off(); res(x); }); });
+        if (u && await FB.isAdmin()) await enterEdit().catch(() => {}); else openModal('#loginModal');
+      } else if (location.hash.length > 1) { const t = document.querySelector(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+    }
+    else if (STATIC) {
       $('#ghRepoName').textContent = ghRepo().split('/')[1];
       if (/^#(admin|owner)$/.test(location.hash)) { history.replaceState(null, '', location.pathname); if (ghToken) await enterEdit().catch(() => {}); else openModal('#loginModal'); }
       else if (ghToken) await enterEdit().catch(() => {});
