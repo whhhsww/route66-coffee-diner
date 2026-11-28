@@ -12,8 +12,8 @@ const FIREBASE_CONFIG = {
   messagingSenderId: '574981225538',
   appId: '1:574981225538:web:c14bf21c2df942300fc1db'
 };
-// Ключ reCAPTCHA v3 для App Check (невидима перевірка на бота). Порожньо — перевірка вимкнена.
-const RECAPTCHA_SITE_KEY = '';
+// Ключ reCAPTCHA Enterprise для App Check (невидима перевірка на бота). Порожньо — перевірка вимкнена.
+const RECAPTCHA_SITE_KEY = '6LdGOzcuAAAAAALsb1D2_NpIjLmsqstNkgcFKeI5';
 
 try {
   const [{ initializeApp }, fs, au] = await Promise.all([
@@ -24,7 +24,8 @@ try {
   const app = initializeApp(FIREBASE_CONFIG);
   if (RECAPTCHA_SITE_KEY) {
     const ac = await import(base + 'firebase-app-check.js');
-    ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    const appCheck = ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    window.R66AppCheck = () => ac.getToken(appCheck).then(t => !!t.token).catch(e => { console.warn('App Check', e); return false; });
   }
   const db = fs.getFirestore(app);
   const auth = au.getAuth(app);
