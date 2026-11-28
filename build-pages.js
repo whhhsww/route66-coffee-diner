@@ -35,6 +35,9 @@ for (const f of SKIP) fs.rmSync(path.join(OUT, f), { force: true });
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 for (const f of ['menu.json', 'settings.json']) fs.copyFileSync(path.join(ROOT, 'data', f), path.join(OUT, 'data', f));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+// власний домен для GitHub Pages (файл CNAME мусить бути в кожній публікації)
+const CUSTOM_DOMAIN = 'route66.in.ua';
+fs.writeFileSync(path.join(OUT, 'CNAME'), CUSTOM_DOMAIN + '\n');
 
 // Мітка версії: GitHub Pages дозволяє браузеру 10 хв тримати старі файли.
 // Нова мітка в адресах CSS/JS/SVG/відео змушує браузер одразу брати свіжі.
