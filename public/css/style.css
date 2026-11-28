@@ -568,3 +568,34 @@ body.editing { padding-bottom: 110px; }
 @supports (height: 100svh) { @media (max-width: 900px) { .hp-fixed { height: 40svh; } .now-showing { top: calc(58svh - 52px); } } }
 .cups-2 { grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; gap: 28px; }
 @media (max-width: 560px) { .cups-2 { gap: 12px; grid-template-columns: repeat(2, 1fr); } }
+
+/* =====================  МЕНЮ: біло-червоне, глибокий червоний  ===================== */
+.menu {
+  --orange: #a11d26; --orange-2: #b8252f; --orange-deep: #7c141b;
+  --cream: #fdf3f3; --line: #f0d3d5;
+  background: #ffffff;
+}
+.menu .kicker { color: #a11d26; }
+.menu .search { border-color: #ecc5c8; }
+.menu .search:focus-within { border-color: #a11d26; box-shadow: 0 0 0 4px rgba(161,29,38,.14); }
+.menu .chips { background: linear-gradient(#ffffff 80%, transparent); }
+.menu .chip { background: #fff; border-color: #a11d26; color: #a11d26; }
+.menu .chip:hover, .menu .chip.active { background: #a11d26; color: #fff; box-shadow: 0 4px 0 #7c141b; }
+.menu .cat { box-shadow: 0 10px 30px rgba(124,20,27,.10); border: 1px solid #f3dcde; }
+.menu .cat-head { background: linear-gradient(180deg, #a91f29 0%, #8f1820 100%); }
+.menu .cat-head p { color: #fbe3e5; }
+.menu .cat-icon { background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+/* бело-червона смужка під заголовком — як навіс дайнера */
+.menu .cat-head::after { height: 10px; bottom: -10px; background: repeating-linear-gradient(90deg, #ffffff 0 18px, #a11d26 18px 36px); box-shadow: 0 2px 0 rgba(124,20,27,.15); }
+.menu .items { padding-top: 30px; }
+.menu .item { border-bottom-color: #f3dcde; }
+.menu .item-dots { border-bottom-color: #e8b9bd; }
+.menu .item-price { color: #a11d26; }
+.menu .variant { background: #fff; border: 1.5px solid #ecc5c8; color: #4a2a2c; }
+.menu .variant b { color: #a11d26; }
+.menu .badge.b-hit { background: #a11d26; }
+.menu mark { background: #fbdadc; }
+.menu .ask { color: #9a7a7c; }
+.menu .item-img { box-shadow: 0 2px 8px rgba(124,20,27,.18); }
+/* панель власника в меню */
+.menu .edit-tools { border-color: #a11d26; }
