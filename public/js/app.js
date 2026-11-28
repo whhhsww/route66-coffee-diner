@@ -468,7 +468,7 @@
     [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([r, c]) => ctx.fillRect(off + (c + 2) * cell, off + (r + 2) * cell, cell * 3, cell * 3));
     const logo = new Image();
     logo.onload = () => { const s = cell * Math.round(n * 0.22), x = (cv.width - s) / 2; ctx.fillStyle = '#fff'; ctx.fillRect(x - cell, x - cell, s + cell * 2, s + cell * 2); ctx.drawImage(logo, x + s * 0.06, x, s * 0.88, s * 0.97); };
-    logo.src = 'assets/logo.svg?v=4';
+    logo.src = 'assets/logo.svg?v=5';
   }
   $$('.qchip').forEach(b => b.addEventListener('click', () => { $$('.qchip').forEach(x => x.classList.toggle('active', x === b)); qrTarget = b.dataset.target; renderQR(); }));
   $('#qrDownload').addEventListener('click', () => {

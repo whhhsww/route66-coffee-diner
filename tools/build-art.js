@@ -37,7 +37,7 @@ function shieldGroup(tx, ty, s, opts = {}) {
   return `<g transform="translate(${tx},${ty}) scale(${s})">
   <clipPath id="${id}"><path d="${SHIELD}"/></clipPath>
   ${opts.shadow ? `<path d="${SHIELD}" transform="translate(5,7)" fill="rgba(0,0,0,.28)"/>` : ''}
-  <path d="${SHIELD}" fill="${BR_WHITE}"/>
+  <path d="${SHIELD}" fill="${CREAM}"/>
   <g clip-path="url(#${id})">
     <rect x="-5" y="56" width="210" height="6" fill="${BR_RED}"/>
   </g>
