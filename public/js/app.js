@@ -459,12 +459,12 @@
     const a = $('#qrLink'); a.textContent = url; a.href = url;
     const cv = $('#qrCanvas'), ctx = cv.getContext('2d');
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
-    if (typeof qrcode !== 'function') { ctx.fillStyle = '#b5212b'; ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Немає інтернету для QR', 300, 300); return; }
+    if (typeof qrcode !== 'function') { ctx.fillStyle = '#b84a0e'; ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Немає інтернету для QR', 300, 300); return; }
     const qr = qrcode(0, 'H'); qr.addData(unescape(encodeURIComponent(url))); qr.make();
     const n = qr.getModuleCount(), cell = Math.floor(cv.width / (n + 4)), off = Math.floor((cv.width - cell * n) / 2);
     ctx.fillStyle = '#1c1410';
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
-    ctx.fillStyle = '#b5212b';
+    ctx.fillStyle = '#b84a0e';
     [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([r, c]) => ctx.fillRect(off + (c + 2) * cell, off + (r + 2) * cell, cell * 3, cell * 3));
     const logo = new Image();
     logo.onload = () => { const s = cell * Math.round(n * 0.22), x = (cv.width - s) / 2; ctx.fillStyle = '#fff'; ctx.fillRect(x - cell, x - cell, s + cell * 2, s + cell * 2); ctx.drawImage(logo, x + s * 0.06, x, s * 0.88, s * 0.97); };
@@ -475,7 +475,7 @@
     const cv = $('#qrCanvas'), out = document.createElement('canvas'), pad = 60;
     out.width = cv.width + pad * 2; out.height = cv.height + pad * 2 + 90;
     const c = out.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, out.width, out.height);
-    c.drawImage(cv, pad, pad); c.fillStyle = '#b5212b'; c.font = 'bold 40px Oswald, Arial'; c.textAlign = 'center';
+    c.drawImage(cv, pad, pad); c.fillStyle = '#b84a0e'; c.font = 'bold 40px Oswald, Arial'; c.textAlign = 'center';
     c.fillText('ROUTE 66 COFFEE DINER', out.width / 2, out.height - 60);
     const a = document.createElement('a'); a.download = 'route66-qr.png'; a.href = out.toDataURL('image/png'); a.click();
   });

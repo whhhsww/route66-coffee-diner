@@ -1,4 +1,4 @@
-:root { --orange: #b5212b; --orange-2: #d0343b; --deep: #7a1219; --cream: #fff8f1; --ink: #1c1410; --muted: #8a7568; --line: #ecd6d0; --bg: #f7efed; }
+:root { --orange: #b84a0e; --orange-2: #d4621a; --deep: #7e2f05; --cream: #fff8f1; --ink: #1c1410; --muted: #8a7568; --line: #f0dccb; --bg: #f7f1ec; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.5 'Rubik', system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 [hidden] { display: none !important; }
@@ -33,7 +33,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--orange); }
 .pane-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .price-tool { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: #fff; border: 2px dashed var(--line); padding: 12px 14px; border-radius: 14px; margin-bottom: 18px; }
 
-.cat { background: #fff; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(60,10,14,.07); overflow: hidden; border: 2px solid transparent; }
+.cat { background: #fff; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(60,25,5,.07); overflow: hidden; border: 2px solid transparent; }
 .cat.dragging, .item.dragging { opacity: .4; }
 .cat.drop, .item.drop { border-color: var(--orange); }
 .cat.is-hidden .cat-head { background: #8a7568; }
@@ -92,8 +92,8 @@ legend { font: 600 17px 'Oswald'; text-transform: uppercase; color: var(--orange
 .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 20px; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s; z-index: 100; max-width: calc(100% - 32px); }
 .toast.show { opacity: 1; translate: -50% 0; }
 .toast.bad { background: #c0281b; }
-.dirty #saveMenu { box-shadow: 0 0 0 4px rgba(208,52,59,.35); animation: pulse 1.6s infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(208,52,59,.12); } }
+.dirty #saveMenu { box-shadow: 0 0 0 4px rgba(212,98,26,.35); animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(212,98,26,.12); } }
 
 @media (max-width: 900px) {
   .item { grid-template-columns: 22px 1fr; }
