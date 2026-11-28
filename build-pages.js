@@ -46,7 +46,9 @@ for (const page of ['index.html', 'admin.html']) {
   html = html.replace(/((?:href|src|poster)="(?!https?:|\/\/|#|data:)[^"?#]+\.(?:css|js|svg|png|jpg|mp4))(?:\?v=[^"]*)?"/g, `$1?v=${STAMP}"`);
   // Сама сторінка теж кешується до 10 хв. Перевіряємо актуальну версію на сервері
   // і, якщо сторінка застаріла, перезавантажуємо її з новою адресою (?v=...).
-  const guard = `<script>(function(){var V='${STAMP}';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;var u=new URL(location.href);if(u.searchParams.get('v')===t)return;u.searchParams.set('v',t);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>`;
+  // Перевірка: при відкритті, при поверненні на вкладку і раз на хвилину (поки вкладка відкрита).
+  // У режимі редагування власника не перезавантажуємо, щоб не втратити незбережені зміни.
+  const guard = `<script>(function(){var V='${STAMP}',busy=false;function check(){if(busy||document.hidden)return;if(document.body&&document.body.classList.contains('editing'))return;busy=true;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;t=(t||'').trim();if(!t||t===V)return;var u=new URL(location.href);if(u.searchParams.get('v')===t)return;u.searchParams.set('v',t);location.replace(u.toString());}).catch(function(){busy=false;});}try{check();document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);setInterval(check,60000);}catch(e){}})();</script>`;
   html = html.replace('</head>', guard + '\n</head>');
   fs.writeFileSync(p, html);
 }
