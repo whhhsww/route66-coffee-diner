@@ -526,3 +526,43 @@ body.editing { padding-bottom: 110px; }
 .about-video video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #000; }
 .av-sound { position: absolute; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--retro-cream, #f3e6c6); background: rgba(27,21,18,.65); color: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: background .2s, transform .2s; }
 .av-sound:hover { background: var(--retro-red, #b5212b); transform: scale(1.08); }
+
+/* =====================  ТЕЛЕФОН: 3D-сцена з відео зверху, текст під нею  ===================== */
+.hp { z-index: 1; }
+.hp-fixed { display: none; }
+@media (max-width: 900px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 0 0 8px; }
+  .hero-stage { position: relative; inset: auto; flex: none; width: 100%; height: 58vh; z-index: 0; perspective: 900px; perspective-origin: 50% 45%; }
+  .hero-inner { position: relative; z-index: 2; margin: -34px auto 0; padding: 0 16px 52px; }
+  .hero-badge { display: none; }
+  .hero-shade { background: linear-gradient(180deg, rgba(36,8,11,0) 0%, rgba(36,8,11,0) 46%, rgba(36,8,11,.75) 60%, #24080b 78%); z-index: 1; }
+  .hp-main { width: 100vw; aspect-ratio: 3 / 2; margin: -33.3vw 0 0 -50vw; }
+  .hp-back { width: 72vw; aspect-ratio: 3 / 2; margin: -24vw 0 0 -36vw; }
+  .hp-fixed { display: block; position: absolute; left: 50%; top: 47%; height: 48vh; aspect-ratio: 9 / 16; z-index: 5; transform-style: preserve-3d; animation: hpFloat 5s ease-in-out infinite alternate; }
+  .hp-fixed .hp-img { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background: #000; border: 4px solid var(--retro-cream, #f3e6c6); box-shadow: 0 0 0 2px #1b1512, 10px 12px 0 var(--retro-red, #b5212b), 0 30px 60px rgba(0,0,0,.55); -webkit-box-reflect: below 8px linear-gradient(transparent 70%, rgba(255,255,255,.18)); }
+  .hp-fixed video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hp-fixed .hp-glare { position: absolute; inset: 0; border-radius: 16px; animation: glareSweep 4.5s ease-in-out infinite; }
+  .now-showing { bottom: auto; top: calc(58vh - 64px); left: 16px; right: 16px; justify-content: center; z-index: 6; }
+}
+@supports (height: 100svh) {
+  @media (max-width: 900px) {
+    .hero-stage { height: 58svh; }
+    .hp-fixed { height: 48svh; }
+    .now-showing { top: calc(58svh - 64px); }
+  }
+}
+@keyframes hpFloat {
+  from { transform: translate(-50%, -50%) rotateY(-20deg) rotateX(7deg) rotateZ(2.5deg); }
+  to { transform: translate(-50%, -52%) rotateY(-6deg) rotateX(3deg) rotateZ(-1deg); }
+}
+@keyframes glareSweep { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .hp-fixed { animation: none; transform: translate(-50%, -50%) rotateY(-12deg); } }
+@media (max-width: 900px) {
+  .hp { left: 40%; }
+  .hp-main { width: 84vw; margin: -28vw 0 0 -42vw; }
+  .hp-back { width: 62vw; margin: -20.7vw 0 0 -31vw; }
+  .hp-fixed { left: 68%; top: 45%; height: 40vh; }
+  .now-showing { top: calc(58vh - 52px); left: 12px; right: auto; max-width: 62vw; padding: 7px 12px; }
+  .now-showing .ns-k { display: none; }
+}
+@supports (height: 100svh) { @media (max-width: 900px) { .hp-fixed { height: 40svh; } .now-showing { top: calc(58svh - 52px); } } }

@@ -69,6 +69,19 @@
   vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
   const VIDEO_SLIDE = { video: true, title: 'Наш дайнер', name: '' };
 
+  // На телефоні відео видно постійно: окрема 3D-панель по центру сцени,
+  // а фото страв паралельно проїжджають позаду. На ПК відео — одна з панелей у черзі.
+  const mq = window.matchMedia('(max-width: 900px)');
+  let fixedBox = null;
+  function mountFixed() {
+    if (mq.matches && !saveData) {
+      if (!fixedBox) { fixedBox = document.createElement('div'); fixedBox.className = 'hp-fixed'; fixedBox.innerHTML = '<div class="hp-img"></div><div class="hp-glare"></div>'; }
+      fixedBox.firstChild.appendChild(vid); stage.appendChild(fixedBox); vid.play().catch(() => {});
+    } else if (fixedBox) fixedBox.remove();
+  }
+  if (mq.addEventListener) mq.addEventListener('change', mountFixed); else mq.addListener(mountFixed);
+  mountFixed();
+
   function panel(cls, img) {
     const p = document.createElement('div');
     p.className = 'hp ' + cls;
@@ -94,7 +107,7 @@
 
   function show() {
     // кожна 4-та панель — відео (першим іде саме воно)
-    const isVideo = !saveData && i % 4 === 0;
+    const isVideo = !saveData && !mq.matches && i % 4 === 0;
     const sl = isVideo ? VIDEO_SLIDE : SLIDES[pi++ % SLIDES.length], pose = POSES[i % POSES.length], dir = i % 2 ? -1 : 1;
     const hold = isVideo ? HOLD_VIDEO : HOLD; lastHold = hold;
     const main = panel(isVideo ? 'hp-main hp-video' : 'hp-main', isVideo ? VIDEO_SLIDE : sl.img);
