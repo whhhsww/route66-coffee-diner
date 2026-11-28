@@ -518,3 +518,20 @@
     else if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
   })();
 })();
+
+/* ---------- відео в «Про нас»: грає, коли видно; кнопка звуку ---------- */
+(function () {
+  'use strict';
+  const v = document.getElementById('aboutVideo'), btn = document.getElementById('avSound');
+  if (!v) return;
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting) v.play().catch(() => {}); else v.pause();
+  }, { threshold: 0.35 }).observe(v);
+  btn.addEventListener('click', () => {
+    v.muted = !v.muted;
+    if (!v.muted) v.play().catch(() => {});
+    btn.textContent = v.muted ? '🔇' : '🔊';
+    btn.setAttribute('aria-pressed', String(!v.muted));
+    btn.setAttribute('aria-label', v.muted ? 'Увімкнути звук' : 'Вимкнути звук');
+  });
+})();

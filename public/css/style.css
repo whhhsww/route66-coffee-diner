@@ -498,3 +498,31 @@ body.editing { padding-bottom: 110px; }
   .hero-bg { filter: blur(6px) saturate(1.15) brightness(.7); transform: scale(1.08); }
   .hero-shade { background: linear-gradient(180deg, rgba(122,18,25,.72) 0%, rgba(36,8,11,.7) 55%, rgba(20,4,6,.9) 100%); }
 }
+
+/* =====================  3D-ПАНЕЛІ + ВІДЕО (повернуто)  ===================== */
+.hero { background:
+  radial-gradient(ellipse at 70% 40%, rgba(255,170,160,.28) 0%, rgba(255,170,160,0) 55%),
+  linear-gradient(160deg, #3d0d12 0%, #8a1820 45%, #b5212b 70%, #2e0a0e 100%); }
+.hp-video .hp-img { background: #000; overflow: hidden; }
+.hp-video video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+@media (min-width: 901px) {
+  /* текст ліворуч, 3D-сцена праворуч */
+  .hero-stage { perspective-origin: 70% 45%; }
+  .hp { left: 70%; }
+  .hp-main { width: min(42vw, 620px); margin: calc(min(42vw, 620px) / -4) 0 0 calc(min(42vw, 620px) / -2); }
+  .hp-back { width: min(30vw, 440px); margin: calc(min(30vw, 440px) / -4) 0 0 calc(min(30vw, 440px) / -2); }
+  .hp-main.hp-video { width: min(21vw, 300px); aspect-ratio: 9 / 16; margin: calc(min(21vw, 300px) * -0.8889) 0 0 calc(min(21vw, 300px) / -2); }
+  .hero-shade { background:
+    linear-gradient(90deg, rgba(110,14,22,.92) 0%, rgba(110,14,22,.7) 38%, rgba(30,8,12,.12) 62%, rgba(30,8,12,.2) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(20,4,6,.6) 100%); }
+}
+@media (max-width: 900px) {
+  .hp-main.hp-video { width: 58vw; aspect-ratio: 9 / 16; margin: -51.6vw 0 0 -29vw; }
+  .hero-shade { background: radial-gradient(ellipse at center, rgba(36,8,11,.45) 0%, rgba(36,8,11,.55) 50%, rgba(20,4,6,.85) 100%); }
+}
+
+/* «Про нас»: власне відео в ретро-рамці, без Instagram */
+.about-video { position: relative; max-width: 360px; }
+.about-video video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #000; }
+.av-sound { position: absolute; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--retro-cream, #f3e6c6); background: rgba(27,21,18,.65); color: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: background .2s, transform .2s; }
+.av-sound:hover { background: var(--retro-red, #b5212b); transform: scale(1.08); }

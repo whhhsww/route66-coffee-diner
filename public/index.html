@@ -31,12 +31,13 @@
   </header>
 
   <section class="hero" id="top">
-    <video class="hero-bg" id="heroBg" src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
     <div class="hero-shade"></div>
-    <figure class="hero-reel">
-      <video id="heroReel" src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Відео з Route 66 Coffee Diner"></video>
-      <figcaption><a href="https://www.instagram.com/p/DZ70tHPt7Hi/" target="_blank" rel="noopener">▶ Дивитись в Instagram</a></figcaption>
-    </figure>
+    <a class="now-showing" id="nowShowing" href="#menu" hidden>
+      <span class="ns-k">На екрані</span>
+      <b class="ns-name"></b>
+      <span class="ns-price"></span>
+    </a>
     <div class="hero-inner">
       <div class="hero-badge"><span>★</span> Американський дайнер <span>★</span></div>
       <h1><span class="h-route">Route 66</span><span class="h-script">Coffee Diner</span></h1>
@@ -92,9 +93,8 @@
         <a class="btn btn-light" href="#contacts">Як нас знайти</a>
       </div>
       <div class="about-video">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZ70tHPt7Hi/?utm_source=ig_embed" data-instgrm-version="14">
-          <a href="https://www.instagram.com/p/DZ70tHPt7Hi/" target="_blank" rel="noopener">Дивитись відео Route 66 в Instagram</a>
-        </blockquote>
+        <video id="aboutVideo" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="Відео з Route 66 Coffee Diner"></video>
+        <button class="av-sound" id="avSound" type="button" aria-label="Увімкнути звук" aria-pressed="false">🔇</button>
       </div>
       <ul class="features">
         <li><img class="f-badge" src="assets/retro/badge-coffee.svg" alt="" width="76" height="76"><div><h3>Свіжа кава</h3><p>Еспресо, фільтр і авторські лате — від класики до Убе та Сінабону.</p></div></li>
@@ -294,7 +294,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
+  <script src="js/hero-panels.js"></script>
   <script src="js/app.js"></script>
-  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
