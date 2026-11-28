@@ -621,3 +621,17 @@ body.editing { padding-bottom: 110px; }
 .menu .sec-head, .menu .menu-tools { position: relative; }
 .menu .chips { background: linear-gradient(rgba(255,255,255,.92) 75%, rgba(255,255,255,0)); }
 .menu .cat { box-shadow: 0 12px 36px rgba(60,10,14,.16); }
+
+/* відео видно крізь самі картки меню (на телефоні картки на всю ширину) */
+.menu-bg::after { background: linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,.22) 50%, rgba(255,255,255,.35) 100%); }
+.menu .cat { background: rgba(255,255,255,.58); -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); border-color: rgba(255,255,255,.6); }
+.menu .item { border-bottom-color: rgba(148,30,39,.18); }
+.menu .item-name, .menu .item-desc, .menu .ask { text-shadow: 0 0 6px rgba(255,255,255,.95), 0 0 2px rgba(255,255,255,.95); }
+.menu .item-price { text-shadow: 0 0 6px rgba(255,255,255,.95), 0 0 2px #fff; }
+.menu .item-dots { border-bottom-color: rgba(148,30,39,.35); }
+.menu .variant { background: rgba(255,255,255,.88); }
+.menu .item-img { box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.menu .chips { background: none; }
+.menu .chip { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.menu .sec-sub { color: #3a2a2a; text-shadow: 0 0 6px #fff; }
+.menu .search { background: rgba(255,255,255,.92); }
