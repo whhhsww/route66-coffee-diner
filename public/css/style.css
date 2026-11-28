@@ -571,34 +571,37 @@ body.editing { padding-bottom: 110px; }
 
 /* =====================  МЕНЮ: біло-червоне, глибокий червоний  ===================== */
 .menu {
-  --orange: #861b23; --orange-2: #9a2129; --orange-deep: #5f1016;
+  --orange: #941e27; --orange-2: #a8232d; --orange-deep: #6a1219;
   --cream: #fdf3f3; --line: #f0d3d5;
   background: #ffffff;
 }
-.menu .kicker { color: #861b23; }
+.menu .kicker { color: #941e27; }
 .menu .search { border-color: #ecc5c8; }
-.menu .search:focus-within { border-color: #861b23; box-shadow: 0 0 0 4px rgba(134,27,35,.14); }
+.menu .search:focus-within { border-color: #941e27; box-shadow: 0 0 0 4px rgba(148,30,39,.14); }
 .menu .chips { background: linear-gradient(#ffffff 80%, transparent); }
-.menu .chip { background: #fff; border-color: #861b23; color: #861b23; }
-.menu .chip:hover, .menu .chip.active { background: #861b23; color: #fff; box-shadow: 0 4px 0 #5f1016; }
-.menu .cat { box-shadow: 0 10px 30px rgba(95,16,22,.10); border: 1px solid #f3dcde; }
-.menu .cat-head { background: linear-gradient(180deg, #8f1d25 0%, #721419 100%); }
+.menu .chip { background: #fff; border-color: #941e27; color: #941e27; }
+.menu .chip:hover, .menu .chip.active { background: #941e27; color: #fff; box-shadow: 0 4px 0 #6a1219; }
+.menu .cat { box-shadow: 0 10px 30px rgba(106,18,25,.10); border: 1px solid #f3dcde; }
+.menu .cat-head { background: linear-gradient(180deg, #9c2029 0%, #7d161d 100%); }
 .menu .cat-head p { color: #fbe3e5; }
 .menu .cat-icon { background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
 /* бело-червона смужка під заголовком — як навіс дайнера */
-.menu .cat-head::after { height: 10px; bottom: -10px; background: repeating-linear-gradient(90deg, #ffffff 0 18px, #861b23 18px 36px); box-shadow: 0 2px 0 rgba(95,16,22,.15); }
+.menu .cat-head::after { height: 10px; bottom: -10px; background: repeating-linear-gradient(90deg, #ffffff 0 18px, #941e27 18px 36px); box-shadow: 0 2px 0 rgba(106,18,25,.15); }
 .menu .items { padding-top: 30px; }
 .menu .item { border-bottom-color: #f3dcde; }
 .menu .item-dots { border-bottom-color: #e8b9bd; }
-.menu .item-price { color: #861b23; }
+.menu .item-price { color: #941e27; }
 .menu .variant { background: #fff; border: 1.5px solid #ecc5c8; color: #4a2a2c; }
-.menu .variant b { color: #861b23; }
-.menu .badge.b-hit { background: #861b23; }
+.menu .variant b { color: #941e27; }
+.menu .badge.b-hit { background: #941e27; }
 .menu mark { background: #fbdadc; }
 .menu .ask { color: #9a7a7c; }
-.menu .item-img { box-shadow: 0 2px 8px rgba(95,16,22,.18); }
+.menu .item-img { box-shadow: 0 2px 8px rgba(106,18,25,.18); }
 /* панель власника в меню */
-.menu .edit-tools { border-color: #861b23; }
+.menu .edit-tools { border-color: #941e27; }
 
 /* шашечки-розділювачі: біло-червоні замість чорно-білих */
-.checker { background: conic-gradient(#861b23 25%, #fff 0 50%, #861b23 0 75%, #fff 0) 0 0 / 22px 22px; }
+.checker { background: conic-gradient(#941e27 25%, #fff 0 50%, #941e27 0 75%, #fff 0) 0 0 / 22px 22px; }
+
+/* «Coffee Diner» у шапці — тим самим червоним */
+.topbar .brand-text i { color: #941e27; }
