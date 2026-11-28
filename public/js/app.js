@@ -623,7 +623,7 @@
   const v = document.getElementById('aboutVideo'), btn = document.getElementById('avSound');
   if (!v) return;
   new IntersectionObserver(es => {
-    if (es[0].isIntersecting) v.play().catch(() => {}); else v.pause();
+    if (es[0].isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
   }, { threshold: 0.35 }).observe(v);
   if (btn) btn.addEventListener('click', () => {
     v.muted = !v.muted;
@@ -645,7 +645,7 @@
   let loaded = false, inView = false;
   v.addEventListener('playing', () => v.classList.add('on'));
   const tryPlay = () => { if (!loaded) { v.src = v.dataset.src; loaded = true; } v.play().catch(() => {}); };
-  const onTouch = () => { if (inView || loaded) tryPlay(); if (!v.paused) { removeEventListener('touchstart', onTouch); removeEventListener('click', onTouch); } };
+  const onTouch = () => { if (inView) tryPlay(); if (!v.paused) { removeEventListener('touchstart', onTouch); removeEventListener('click', onTouch); } };
   addEventListener('touchstart', onTouch, { passive: true });
   addEventListener('click', onTouch);
   new IntersectionObserver(es => {

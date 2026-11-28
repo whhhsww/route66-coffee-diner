@@ -624,7 +624,7 @@ body.editing { padding-bottom: 110px; }
 
 /* відео видно крізь самі картки меню (на телефоні картки на всю ширину) */
 .menu-bg::after { background: linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,.22) 50%, rgba(255,255,255,.35) 100%); }
-.menu .cat { background: rgba(255,255,255,.58); -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); border-color: rgba(255,255,255,.6); }
+.menu .cat { background: rgba(255,255,255,.62); border-color: rgba(255,255,255,.6); }
 .menu .item { border-bottom-color: rgba(148,30,39,.18); }
 .menu .item-name, .menu .item-desc, .menu .ask { text-shadow: 0 0 6px rgba(255,255,255,.95), 0 0 2px rgba(255,255,255,.95); }
 .menu .item-price { text-shadow: 0 0 6px rgba(255,255,255,.95), 0 0 2px #fff; }
@@ -660,3 +660,10 @@ body.editing { padding-bottom: 110px; }
 .pop.land { left: calc(11% + var(--x) * 70%); }
 .about { overflow-x: clip; }
 @media (max-width: 900px) { .pop.land { left: calc(8% + var(--x) * 14%); } }
+
+/* телефон: без «живого» розмиття поверх відео — воно перевантажує телефон і блокує прокрутку */
+@media (max-width: 900px) {
+  .topbar, .now-showing { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .topbar { background: #fff; }
+  .now-showing { background: rgba(28,20,16,.82); }
+}
