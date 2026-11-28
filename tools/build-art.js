@@ -29,23 +29,24 @@ function star(cx, cy, r, fill, rot = -90, sx = 1) {
 }
 let uid = 0;
 // Щит у ретро-кольорах. Повертає <g>, вписаний у 200×205, з трансформацією.
+// яскраві «холодні» кольори для щита — щоб кидався в очі
+const BR_RED = '#e8101f', BR_BLUE = '#1446c8', BR_WHITE = '#ffffff';
 function shieldGroup(tx, ty, s, opts = {}) {
   const id = 'sh' + (++uid);
   const ring = opts.ring !== false;
   return `<g transform="translate(${tx},${ty}) scale(${s})">
   <clipPath id="${id}"><path d="${SHIELD}"/></clipPath>
   ${opts.shadow ? `<path d="${SHIELD}" transform="translate(5,7)" fill="rgba(0,0,0,.28)"/>` : ''}
-  <path d="${SHIELD}" fill="${CREAM}"/>
+  <path d="${SHIELD}" fill="${BR_WHITE}"/>
   <g clip-path="url(#${id})">
-    <rect x="-5" y="-5" width="210" height="61" fill="${NAVY}"/>
-    <rect x="-5" y="56" width="210" height="6" fill="${RED}"/>
+    <rect x="-5" y="56" width="210" height="6" fill="${BR_RED}"/>
   </g>
-  ${ring ? `<path d="${SHIELD}" transform="translate(11,11.3) scale(.89)" fill="none" stroke="${RED}" stroke-width="3.2"/>` : ''}
+  ${ring ? `<path d="${SHIELD}" transform="translate(11,11.3) scale(.89)" fill="none" stroke="${BR_RED}" stroke-width="3.4"/>` : ''}
   <path d="${SHIELD}" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
-  ${star(31, 40, 5.5, WHITE)}${star(44, 40, 5.5, WHITE)}${star(156, 40, 5.5, WHITE)}${star(169, 40, 5.5, WHITE)}
-  <text class="s" x="100" y="46" font-size="21" text-anchor="middle" fill="${CREAM}">Coffee Diner</text>
-  <text class="h" x="100" y="104" font-size="35" text-anchor="middle" letter-spacing="3" fill="${INK}">ROUTE</text>
-  <text class="h" x="100" y="176" font-size="80" text-anchor="middle" fill="${RED}" stroke="${INK}" stroke-width="3.5" paint-order="stroke" letter-spacing="2">66</text>
+  ${star(30, 40, 6, BR_RED)}${star(44, 40, 6, BR_RED)}${star(156, 40, 6, BR_RED)}${star(170, 40, 6, BR_RED)}
+  <text class="s" x="100" y="46" font-size="21" text-anchor="middle" fill="${BR_BLUE}">Coffee Diner</text>
+  <text class="h" x="100" y="106" font-size="35" text-anchor="middle" letter-spacing="3" fill="${INK}">ROUTE</text>
+  <text class="h" x="100" y="166" font-size="60" text-anchor="middle" fill="${BR_RED}" stroke="${INK}" stroke-width="3" paint-order="stroke" letter-spacing="2">66</text>
 </g>`;
 }
 const svg = (w, h, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"${extra}><defs>${FONTS}</defs>${body}</svg>\n`;
