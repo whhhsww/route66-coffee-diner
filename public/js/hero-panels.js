@@ -65,7 +65,7 @@
   // тому ролик продовжується з того місця, де зупинився.
   const saveData = navigator.connection && navigator.connection.saveData;
   const vid = document.createElement('video');
-  Object.assign(vid, { src: 'assets/hero.mp4', poster: 'assets/hero-poster.jpg', muted: true, loop: true, playsInline: true, preload: 'auto' });
+  Object.assign(vid, { src: 'assets/menu-bg.mp4', poster: 'assets/menu-bg-poster.jpg', muted: true, loop: true, playsInline: true, preload: 'auto' });
   vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
   const VIDEO_SLIDE = { video: true, title: 'Наш дайнер', name: '' };
 

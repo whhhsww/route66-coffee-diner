@@ -639,27 +639,6 @@ body.editing { padding-bottom: 110px; }
 /* кадр із відео — фон завжди, навіть якщо телефон не запустив відео */
 .menu-bg { background: #3a2418 url("../assets/menu-bg-poster.jpg") center / cover no-repeat; }
 
-/* «Про нас»: фото закладу спливають по одному біля відео */
-.about-pops { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-.pop { position: absolute; margin: 0; width: 46%; left: calc(27% + var(--x) * 100%); top: calc(var(--y) * 100%);
-  padding: 7px 7px 22px; background: #fffaf0; border-radius: 4px;
-  box-shadow: 0 0 0 2px #1b1512, 8px 10px 0 rgba(31,44,92,.85), 0 14px 30px rgba(0,0,0,.35);
-  opacity: 0; transform: rotate(var(--r)) scale(.55) translateY(30px);
-  transition: opacity .65s ease, transform .65s cubic-bezier(.2,1.4,.4,1); }
-.pop.land { width: 78%; left: calc(11% + var(--x) * 100%); }
-.pop img { display: block; width: 100%; border-radius: 2px; aspect-ratio: 591 / 1280; object-fit: cover; }
-.pop.land img { aspect-ratio: 1280 / 591; }
-.pop.in { opacity: 1; transform: rotate(var(--r)) scale(1) translateY(0); }
-.pop.out { opacity: 0; transform: rotate(calc(var(--r) * -1)) scale(.8) translateY(-20px); transition-timing-function: ease-in; }
-/* телефон: рамка майже на всю ширину — фото спливають всередині неї, не вилазять за екран */
-@media (max-width: 900px) {
-  .pop { left: calc(27% + var(--x) * 45%); width: 50%; }
-  .pop.land { left: calc(8% + var(--x) * 14%); width: 84%; }
-}
-@media (prefers-reduced-motion: reduce) { .pop, .pop.out { transform: rotate(var(--r)); transition: opacity .6s; } }
-.pop.land { left: calc(11% + var(--x) * 70%); }
-.about { overflow-x: clip; }
-@media (max-width: 900px) { .pop.land { left: calc(8% + var(--x) * 14%); } }
 
 /* телефон: без «живого» розмиття поверх відео — воно перевантажує телефон і блокує прокрутку */
 @media (max-width: 900px) {
