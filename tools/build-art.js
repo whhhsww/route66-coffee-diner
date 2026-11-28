@@ -204,38 +204,19 @@ function cupMockup(name, design) {
 }
 const SH = (y, w) => shieldGroup(150 - w / 2, y, w / 200);
 
-// A. Stars & Stripes — вертикальні смуги як у макеті клієнта + синя смуга з зірками
-cupMockup('stars', id => {
-  let d = `<rect width="300" height="400" fill="${CREAM}"/>`;
-  const n = 18; for (let i = 0; i < n; i += 2) d += vstripe(-Math.PI / 2 + (i / n) * Math.PI, -Math.PI / 2 + ((i + 1) / n) * Math.PI, RED);
-  d += hband(40, 112, NAVY) + hband(112, 118, CREAM) + hband(118, 123, RED);
-  d += cupStars(70, 9, 9, WHITE) + cupStars(96, 9, 7, WHITE, 0.5);
-  d += hband(334, 372, NAVY) + cupStars(350, 11, 6, WHITE, 0.25);
-  d += SH(150, 120);
-  return d;
-});
-// B. Old Glory — прапор, загорнутий навколо стакана
-cupMockup('flag', id => {
-  let d = `<rect width="300" height="400" fill="${CREAM}"/>`;
-  for (let i = 0; i < 12; i++) { const y = 150 + i * 20; d += hband(y, y + 10, RED); }
-  d += hband(40, 150, NAVY);
-  d += cupStars(68, 8, 8, WHITE) + cupStars(92, 8, 8, WHITE, 0.5) + cupStars(116, 8, 8, WHITE) + cupStars(140, 8, 7, WHITE, 0.5);
-  d += SH(128, 128);
-  return d;
-});
-// C. Sunburst — ретро-промені, як на табличці
-cupMockup('sunburst', id => {
-  let d = `<rect width="300" height="400" fill="${CREAM}"/>`;
-  const cx = 150, cy = 222, N = 30;
-  for (let i = 0; i < N; i += 2) {
-    const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2;
-    d += `<polygon points="${cx},${cy} ${cx + Math.cos(a0) * 320},${cy + Math.sin(a0) * 320} ${cx + Math.cos(a1) * 320},${cy + Math.sin(a1) * 320}" fill="${MUSTARD}" opacity=".85"/>`;
-  }
-  d += hband(40, 110, NAVY) + hband(110, 116, RED);
-  d += `<text class="h" font-size="19" letter-spacing="3" fill="${CREAM}"><textPath href="#${id}t1" startOffset="50%" text-anchor="middle">★ COFFEE DINER ★</textPath></text>`;
-  d += hband(320, 380, RED) + hband(314, 320, NAVY);
-  d += `<text class="h" font-size="15" letter-spacing="2.5" fill="${CREAM}"><textPath href="#${id}t2" startOffset="50%" text-anchor="middle">ROUTE 66 · USA</textPath></text>`;
-  d += SH(160, 124);
-  return d;
-});
+// Стакани як у макеті клієнта (One_Layer_MockUp): вертикальна смужка + їхній щит з ROUTE 66.pdf
+const CLIENT_LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'client-logo.png')).toString('base64');
+function classicCup(name, stripe) {
+  cupMockup(name, () => {
+    let d = `<rect width="300" height="400" fill="#ffffff"/>`;
+    const n = 18; for (let i = 0; i < n; i += 2) d += vstripe(-Math.PI / 2 + (i / n) * Math.PI, -Math.PI / 2 + ((i + 1) / n) * Math.PI, stripe);
+    d += hband(342, 380, '#ffffff'); // біла смужка знизу, як на макеті
+    d += `<image href="${CLIENT_LOGO}" x="96" y="150" width="108" height="108.5"/>`;
+    return d;
+  });
+}
+classicCup('red', '#e03a45');
+classicCup('blue', '#7ec4e4');
+// старі американські варіанти більше не використовуються
+for (const old of ['cup-stars.svg', 'cup-flag.svg', 'cup-sunburst.svg']) fs.rmSync(path.join(OUT, old), { force: true });
 console.log('Готово:', fs.readdirSync(OUT).join(', '));

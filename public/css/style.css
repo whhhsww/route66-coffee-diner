@@ -566,3 +566,5 @@ body.editing { padding-bottom: 110px; }
   .now-showing .ns-k { display: none; }
 }
 @supports (height: 100svh) { @media (max-width: 900px) { .hp-fixed { height: 40svh; } .now-showing { top: calc(58svh - 52px); } } }
+.cups-2 { grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; gap: 28px; }
+@media (max-width: 560px) { .cups-2 { gap: 12px; grid-template-columns: repeat(2, 1fr); } }
