@@ -18,9 +18,9 @@
   <path d="M0,38 L36,2 Q68,30 100,4 Q132,30 164,2 L200,38 C186,48 176,58 178,74 C180,96 200,110 200,140 C200,178 150,180 122,188 C110,191 104,196 100,203 C96,196 90,191 78,188 C50,180 0,178 0,140 C0,110 20,96 22,74 C24,58 14,48 0,38 Z" transform="translate(11,11.3) scale(.89)" fill="none" stroke="#e8101f" stroke-width="3.4"/>
   <path d="M0,38 L36,2 Q68,30 100,4 Q132,30 164,2 L200,38 C186,48 176,58 178,74 C180,96 200,110 200,140 C200,178 150,180 122,188 C110,191 104,196 100,203 C96,196 90,191 78,188 C50,180 0,178 0,140 C0,110 20,96 22,74 C24,58 14,48 0,38 Z" fill="none" stroke="#1b1512" stroke-width="10" stroke-linejoin="round"/>
   <polygon points="24.00,35.50 25.36,39.13 29.23,39.30 26.20,41.71 27.23,45.45 24.00,43.31 20.77,45.45 21.80,41.71 18.77,39.30 22.64,39.13" fill="#e8101f"/><polygon points="37.00,35.50 38.36,39.13 42.23,39.30 39.20,41.71 40.23,45.45 37.00,43.31 33.77,45.45 34.80,41.71 31.77,39.30 35.64,39.13" fill="#e8101f"/><polygon points="163.00,35.50 164.36,39.13 168.23,39.30 165.20,41.71 166.23,45.45 163.00,43.31 159.77,45.45 160.80,41.71 157.77,39.30 161.64,39.13" fill="#e8101f"/><polygon points="176.00,35.50 177.36,39.13 181.23,39.30 178.20,41.71 179.23,45.45 176.00,43.31 172.77,45.45 173.80,41.71 170.77,39.30 174.64,39.13" fill="#e8101f"/>
-  <text class="s" x="100" y="46" font-size="19" text-anchor="middle" letter-spacing=".6" fill="#1446c8">Coffee Diner</text>
-  <text class="h" x="100" y="98" font-size="31" text-anchor="middle" letter-spacing="5" fill="#1b1512">ROUTE</text>
-  <text class="h" x="103" y="170" font-size="56" text-anchor="middle" fill="#e8101f" stroke="#1b1512" stroke-width="2.4" paint-order="stroke" letter-spacing="9">66</text>
+  <text class="s" x="100" y="46" font-size="19" text-anchor="middle" letter-spacing=".6" fill="#1b1512">Coffee Diner</text>
+  <text class="h" x="100" y="95" font-size="31" text-anchor="middle" letter-spacing="5" fill="#1b1512">ROUTE</text>
+  <text class="h" x="103" y="160" font-size="62" text-anchor="middle" fill="#e8101f" stroke="#1b1512" stroke-width="2.4" paint-order="stroke" letter-spacing="9">66</text>
 </g><g transform="translate(0,518)">
     <polygon points="30,0 70,0 70,44 30,44 44,22" fill="#8a1820"/><polygon points="390,0 350,0 350,44 390,44 376,22" fill="#8a1820"/>
     <rect x="58" y="-8" width="304" height="46" fill="#b5212b" stroke="#1b1512" stroke-width="3"/>

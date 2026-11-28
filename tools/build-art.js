@@ -44,9 +44,9 @@ function shieldGroup(tx, ty, s, opts = {}) {
   ${ring ? `<path d="${SHIELD}" transform="translate(11,11.3) scale(.89)" fill="none" stroke="${BR_RED}" stroke-width="3.4"/>` : ''}
   <path d="${SHIELD}" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
   ${star(24, 41, 5.5, BR_RED)}${star(37, 41, 5.5, BR_RED)}${star(163, 41, 5.5, BR_RED)}${star(176, 41, 5.5, BR_RED)}
-  <text class="s" x="100" y="46" font-size="19" text-anchor="middle" letter-spacing=".6" fill="${BR_BLUE}">Coffee Diner</text>
-  <text class="h" x="100" y="98" font-size="31" text-anchor="middle" letter-spacing="5" fill="${INK}">ROUTE</text>
-  <text class="h" x="103" y="170" font-size="56" text-anchor="middle" fill="${BR_RED}" stroke="${INK}" stroke-width="2.4" paint-order="stroke" letter-spacing="9">66</text>
+  <text class="s" x="100" y="46" font-size="19" text-anchor="middle" letter-spacing=".6" fill="${INK}">Coffee Diner</text>
+  <text class="h" x="100" y="95" font-size="31" text-anchor="middle" letter-spacing="5" fill="${INK}">ROUTE</text>
+  <text class="h" x="103" y="160" font-size="62" text-anchor="middle" fill="${BR_RED}" stroke="${INK}" stroke-width="2.4" paint-order="stroke" letter-spacing="9">66</text>
 </g>`;
 }
 const svg = (w, h, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"${extra}><defs>${FONTS}</defs>${body}</svg>\n`;
