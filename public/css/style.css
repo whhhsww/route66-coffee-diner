@@ -635,3 +635,6 @@ body.editing { padding-bottom: 110px; }
 .menu .chip { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .menu .sec-sub { color: #3a2a2a; text-shadow: 0 0 6px #fff; }
 .menu .search { background: rgba(255,255,255,.92); }
+
+/* кадр із відео — фон завжди, навіть якщо телефон не запустив відео */
+.menu-bg { background: #3a2418 url("../assets/menu-bg-poster.jpg") center / cover no-repeat; }
