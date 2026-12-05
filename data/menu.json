@@ -1,0 +1,1984 @@
+{
+  "currency": "₴",
+  "categories": [
+    {
+      "items": [
+        {
+          "variants": [
+            {
+              "price": 60,
+              "label": ""
+            }
+          ],
+          "name": "Еспресо"
+        },
+        {
+          "name": "Допіо",
+          "variants": [
+            {
+              "price": 74,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Американо",
+          "variants": [
+            {
+              "label": "180 мл",
+              "price": 65
+            },
+            {
+              "price": 79,
+              "label": "подвійний"
+            }
+          ],
+          "image": "assets/dishes/americano.jpg"
+        },
+        {
+          "image": "assets/dishes/cappuccino.jpg",
+          "name": "Капучино",
+          "variants": [
+            {
+              "label": "180 мл",
+              "price": 78
+            },
+            {
+              "price": 89,
+              "label": "250 мл"
+            },
+            {
+              "label": "400 мл, дабл",
+              "price": 112
+            },
+            {
+              "price": 124,
+              "label": "500 мл, дабл"
+            }
+          ]
+        },
+        {
+          "image": "assets/dishes/latte.jpg",
+          "name": "Лате",
+          "variants": [
+            {
+              "label": "250 мл",
+              "price": 89
+            },
+            {
+              "price": 104,
+              "label": "350 мл"
+            },
+            {
+              "label": "500 мл, дабл",
+              "price": 124
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 109,
+              "label": "250 мл"
+            }
+          ],
+          "name": "Флет Уайт"
+        },
+        {
+          "variants": [
+            {
+              "price": 79,
+              "label": "180 мл"
+            },
+            {
+              "label": "250 мл",
+              "price": 89
+            },
+            {
+              "price": 105,
+              "label": "350 мл"
+            }
+          ],
+          "name": "Фільтр-кава"
+        },
+        {
+          "name": "Фісташковий лате",
+          "variants": [
+            {
+              "label": "250 мл",
+              "price": 119
+            },
+            {
+              "label": "400 мл",
+              "price": 149
+            }
+          ]
+        },
+        {
+          "badge": "хіт",
+          "name": "Лате Убе",
+          "variants": [
+            {
+              "price": 159,
+              "label": "400 мл"
+            }
+          ]
+        },
+        {
+          "name": "Лате солона карамель",
+          "variants": [
+            {
+              "price": 145,
+              "label": "400 мл"
+            }
+          ]
+        },
+        {
+          "name": "Сінабон лате",
+          "variants": [
+            {
+              "price": 165,
+              "label": "400 мл"
+            }
+          ]
+        },
+        {
+          "name": "Гарбузовий лате",
+          "badge": "сезон",
+          "variants": [
+            {
+              "label": "",
+              "price": 145
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 145
+            }
+          ],
+          "name": "Нутелловий лате"
+        },
+        {
+          "variants": [
+            {
+              "price": 139,
+              "label": ""
+            }
+          ],
+          "name": "Рожевий лате",
+          "image": "assets/dishes/rose-latte.jpg"
+        },
+        {
+          "variants": [
+            {
+              "price": 149,
+              "label": ""
+            }
+          ],
+          "name": "Капуоранж"
+        },
+        {
+          "name": "Раф кава",
+          "variants": [
+            {
+              "label": "",
+              "price": null
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": null
+            }
+          ],
+          "name": "Матча лате"
+        },
+        {
+          "badge": "сезон",
+          "variants": [
+            {
+              "price": null,
+              "label": ""
+            }
+          ],
+          "name": "Зимовий джміль"
+        }
+      ],
+      "description": "Свіжообсмажене зерно, класика та авторські лате",
+      "id": "coffee",
+      "name": "Кава",
+      "icon": "☕"
+    },
+    {
+      "id": "cold",
+      "items": [
+        {
+          "variants": [
+            {
+              "price": 145,
+              "label": ""
+            }
+          ],
+          "name": "Джміль",
+          "image": "assets/dishes/bumblebee.jpg"
+        },
+        {
+          "image": "assets/dishes/ice-latte.jpg",
+          "name": "Айс лате",
+          "variants": [
+            {
+              "label": "",
+              "price": 119
+            }
+          ]
+        },
+        {
+          "name": "Айс фісташковий лате",
+          "variants": [
+            {
+              "price": 165,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "image": "assets/dishes/espresso-tonic.jpg",
+          "name": "Еспресо-тонік",
+          "variants": [
+            {
+              "label": "",
+              "price": 145
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 149
+            }
+          ],
+          "name": "Coco cream espresso"
+        },
+        {
+          "name": "Мʼятний айс какао",
+          "variants": [
+            {
+              "price": 125,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Айс матча",
+          "variants": [
+            {
+              "label": "",
+              "price": 160
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 165
+            }
+          ],
+          "name": "Кокосова матча"
+        },
+        {
+          "variants": [
+            {
+              "price": 175,
+              "label": ""
+            }
+          ],
+          "name": "Матча оранж",
+          "image": "assets/dishes/matcha-orange.jpg"
+        },
+        {
+          "desc": "безалкогольний",
+          "variants": [
+            {
+              "price": 139,
+              "label": ""
+            }
+          ],
+          "name": "Мохіто",
+          "image": "assets/dishes/mojito.jpg"
+        },
+        {
+          "variants": [
+            {
+              "price": 145,
+              "label": ""
+            }
+          ],
+          "name": "Маракуйя краш"
+        },
+        {
+          "name": "Блакитна безодня",
+          "variants": [
+            {
+              "price": 129,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Молочний коктейль",
+          "variants": [
+            {
+              "label": "",
+              "price": 142
+            }
+          ],
+          "image": "assets/dishes/milkshake.jpg"
+        },
+        {
+          "desc": "безалкогольний",
+          "variants": [
+            {
+              "label": "",
+              "price": 139
+            }
+          ],
+          "name": "Кавунний апероль"
+        },
+        {
+          "desc": "безалкогольний",
+          "name": "Ягідний апероль",
+          "variants": [
+            {
+              "label": "",
+              "price": 149
+            }
+          ]
+        },
+        {
+          "image": "assets/dishes/columbia.jpg",
+          "name": "Колумбія",
+          "variants": [
+            {
+              "label": "",
+              "price": 169
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 104
+            }
+          ],
+          "name": "Літній вайб"
+        },
+        {
+          "variants": [
+            {
+              "price": 107,
+              "label": ""
+            }
+          ],
+          "name": "Народжений в Україні",
+          "badge": "хіт"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 135
+            }
+          ],
+          "name": "Безумство ченця"
+        },
+        {
+          "image": "assets/dishes/sex-beach.jpg",
+          "name": "Секс на пляжі",
+          "variants": [
+            {
+              "price": 162,
+              "label": ""
+            }
+          ],
+          "desc": "безалкогольний"
+        },
+        {
+          "image": "assets/dishes/black-coco.jpg",
+          "variants": [
+            {
+              "price": 165,
+              "label": ""
+            }
+          ],
+          "name": "Чорний кокос"
+        },
+        {
+          "name": "Лимонад класичний",
+          "variants": [
+            {
+              "label": "",
+              "price": 139
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 145,
+              "label": ""
+            }
+          ],
+          "name": "Лимонад тропік"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 147
+            }
+          ],
+          "name": "Лимонад ягідний"
+        },
+        {
+          "variants": [
+            {
+              "price": 135,
+              "label": ""
+            }
+          ],
+          "name": "Лимонад цитрус"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 165
+            }
+          ],
+          "name": "Bubble tea coffee"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 169
+            }
+          ],
+          "name": "Bubble tropic"
+        },
+        {
+          "variants": [
+            {
+              "price": 165,
+              "label": ""
+            }
+          ],
+          "name": "Bubble matcha"
+        },
+        {
+          "variants": [
+            {
+              "price": 169,
+              "label": ""
+            }
+          ],
+          "name": "Bubble taro"
+        },
+        {
+          "name": "Bubble тайгер",
+          "variants": [
+            {
+              "price": 155,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "icon": "🧊",
+      "name": "Холодне меню",
+      "description": "Айс-кава, лимонади, bubble tea та авторські коктейлі"
+    },
+    {
+      "id": "cocoa",
+      "items": [
+        {
+          "variants": [
+            {
+              "label": "250 мл",
+              "price": 98
+            },
+            {
+              "label": "400 мл",
+              "price": 124
+            }
+          ],
+          "name": "Гарячий шоколад"
+        },
+        {
+          "variants": [
+            {
+              "label": "250 мл",
+              "price": 97
+            },
+            {
+              "price": 109,
+              "label": "350 мл"
+            }
+          ],
+          "name": "Білий какао"
+        },
+        {
+          "name": "Гіркий какао",
+          "variants": [
+            {
+              "price": 85,
+              "label": "250 мл"
+            },
+            {
+              "label": "350 мл",
+              "price": 99
+            },
+            {
+              "label": "500 мл",
+              "price": 119
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 85,
+              "label": "250 мл"
+            },
+            {
+              "label": "350 мл",
+              "price": 99
+            },
+            {
+              "label": "500 мл",
+              "price": 119
+            }
+          ],
+          "name": "Солодкий какао"
+        },
+        {
+          "variants": [
+            {
+              "price": 32,
+              "label": "180 мл"
+            },
+            {
+              "price": 37,
+              "label": "250 мл"
+            },
+            {
+              "price": 44,
+              "label": "350 мл"
+            }
+          ],
+          "name": "Дитяча пінка"
+        }
+      ],
+      "description": "Гарячий шоколад, какао і дитяча пінка",
+      "icon": "🍫",
+      "name": "Какао та шоколад"
+    },
+    {
+      "id": "tea",
+      "description": "Заварні, авторські та гарячі bubble-напої",
+      "items": [
+        {
+          "name": "Чай заварний",
+          "variants": [
+            {
+              "price": 79,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 115
+            }
+          ],
+          "name": "Чай заварний у чайнику"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 125
+            }
+          ],
+          "name": "Авторський чай"
+        },
+        {
+          "desc": "ягоди годжі з лимоном",
+          "variants": [
+            {
+              "price": 105,
+              "label": ""
+            }
+          ],
+          "name": "Чай Meal Time"
+        },
+        {
+          "variants": [
+            {
+              "price": 89,
+              "label": "400 мл"
+            }
+          ],
+          "name": "Гречаний чай"
+        },
+        {
+          "variants": [
+            {
+              "price": 89,
+              "label": "400 мл"
+            }
+          ],
+          "name": "Пуер"
+        },
+        {
+          "name": "Масала чай",
+          "variants": [
+            {
+              "label": "250 мл",
+              "price": 105
+            },
+            {
+              "price": 125,
+              "label": "400 мл"
+            }
+          ]
+        },
+        {
+          "name": "Мандариновий чай",
+          "variants": [
+            {
+              "price": 165,
+              "label": "400 мл"
+            }
+          ]
+        },
+        {
+          "name": "Гранатово-розмариновий чай",
+          "variants": [
+            {
+              "price": 169,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 179,
+              "label": ""
+            }
+          ],
+          "name": "Пунш грушевий"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 175
+            }
+          ],
+          "name": "Hot Bubble tea"
+        },
+        {
+          "name": "Вершковий мокко bubble",
+          "variants": [
+            {
+              "label": "",
+              "price": 185
+            }
+          ]
+        }
+      ],
+      "icon": "🫖",
+      "name": "Чай"
+    },
+    {
+      "id": "mulled",
+      "items": [
+        {
+          "name": "Глінтвейн",
+          "variants": [
+            {
+              "price": 115,
+              "label": "250 мл"
+            },
+            {
+              "label": "400 мл",
+              "price": 145
+            }
+          ]
+        },
+        {
+          "name": "Глінтвейн VIP",
+          "variants": [
+            {
+              "label": "250 мл, б/а",
+              "price": 125
+            },
+            {
+              "price": 165,
+              "label": "400 мл"
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "250 мл",
+              "price": 99
+            },
+            {
+              "price": 129,
+              "label": "400 мл"
+            }
+          ],
+          "desc": "безалкогольний",
+          "name": "Глінтвейн на соку"
+        }
+      ],
+      "icon": "🍷",
+      "name": "Глінтвейн",
+      "description": "Зігріваючі напої на зиму"
+    },
+    {
+      "description": "Американська класика: хот-доги, сендвічі, боули",
+      "id": "food",
+      "icon": "🌭",
+      "items": [
+        {
+          "name": "Хот-дог американський",
+          "badge": "хіт",
+          "image": "https://www.forumdaily.com/wp-content/uploads/2019/07/Depositphotos_73953869_s-2019.jpg",
+          "variants": [
+            {
+              "price": 169,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 172,
+              "label": ""
+            }
+          ],
+          "name": "Пануццо",
+          "image": "assets/dishes/panuzzo.jpg"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 165
+            }
+          ],
+          "image": "assets/dishes/sandwich-salmon.jpg",
+          "name": "Сендвіч з лососем"
+        },
+        {
+          "image": "assets/dishes/sandwich-bacon.jpg",
+          "name": "Сендвіч з беконом",
+          "variants": [
+            {
+              "price": 155,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 189
+            }
+          ],
+          "name": "Рол з лососем",
+          "image": "assets/dishes/roll-salmon.jpg"
+        },
+        {
+          "variants": [
+            {
+              "price": 167,
+              "label": ""
+            }
+          ],
+          "name": "Бейгл з лососем",
+          "image": "assets/dishes/bagel.jpg"
+        },
+        {
+          "name": "Онігірі",
+          "variants": [
+            {
+              "price": 229,
+              "label": ""
+            }
+          ],
+          "image": "assets/dishes/onigiri.jpg"
+        },
+        {
+          "variants": [
+            {
+              "price": 205,
+              "label": ""
+            }
+          ],
+          "name": "Салат-боул з куркою"
+        },
+        {
+          "name": "Салат-боул з рибою",
+          "variants": [
+            {
+              "price": 225,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "name": "Їжа"
+    },
+    {
+      "id": "new",
+      "items": [
+        {
+          "name": "Вафля класична",
+          "variants": [
+            {
+              "price": 105,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Вафля з джемом",
+          "variants": [
+            {
+              "price": 135,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 129,
+              "label": ""
+            }
+          ],
+          "name": "Вафля з вершками"
+        },
+        {
+          "name": "Вафля з вершками та джемом",
+          "variants": [
+            {
+              "label": "",
+              "price": 159
+            }
+          ]
+        },
+        {
+          "name": "Вафля з фруктами та джемом",
+          "variants": [
+            {
+              "price": 155,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 169
+            }
+          ],
+          "badge": "новинка",
+          "name": "Вафля з морозивом та джемом"
+        },
+        {
+          "image": "assets/dishes/croissant.jpg",
+          "variants": [
+            {
+              "price": 99,
+              "label": "класичний"
+            },
+            {
+              "price": 129,
+              "label": "з начинкою"
+            }
+          ],
+          "name": "Круасан"
+        },
+        {
+          "image": "assets/dishes/donut.jpg",
+          "variants": [
+            {
+              "label": "",
+              "price": 75
+            }
+          ],
+          "name": "Пончик"
+        },
+        {
+          "name": "Канеле",
+          "image": "assets/dishes/canele.jpg",
+          "variants": [
+            {
+              "price": 95,
+              "label": "класичне"
+            },
+            {
+              "price": 105,
+              "label": "з начинкою"
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 99
+            }
+          ],
+          "image": "assets/dishes/pastel.jpg",
+          "name": "Паштейш"
+        },
+        {
+          "variants": [
+            {
+              "price": 119,
+              "label": ""
+            }
+          ],
+          "name": "Трубочка ягідна",
+          "image": "assets/dishes/tube-berry.jpg"
+        },
+        {
+          "image": "assets/dishes/pistachio-cake.jpg",
+          "name": "Фісташковий торт",
+          "variants": [
+            {
+              "label": "",
+              "price": 175
+            }
+          ]
+        },
+        {
+          "name": "Наполеон",
+          "variants": [
+            {
+              "label": "",
+              "price": 175
+            }
+          ]
+        },
+        {
+          "name": "Попкорн",
+          "variants": [
+            {
+              "label": "малий",
+              "price": 149
+            },
+            {
+              "label": "великий",
+              "price": 249
+            }
+          ]
+        }
+      ],
+      "description": "Бельгійські вафлі, круасани, канеле та попкорн",
+      "icon": "🧇",
+      "name": "Новинки: вафлі та випічка"
+    },
+    {
+      "description": "Тарти, чізкейки, макарон, кукіс та еклери",
+      "id": "desserts",
+      "items": [
+        {
+          "badge": "хіт",
+          "image": "assets/dishes/basque.jpg",
+          "variants": [
+            {
+              "label": "",
+              "price": 197
+            }
+          ],
+          "name": "Баскський чізкейк"
+        },
+        {
+          "name": "Тарт пекан",
+          "image": "assets/dishes/tart-pecan.jpg",
+          "variants": [
+            {
+              "label": "",
+              "price": 165
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 179
+            }
+          ],
+          "name": "Тарт карамельний",
+          "image": "assets/dishes/tart-caramel.jpg"
+        },
+        {
+          "name": "Тарт горіховий",
+          "variants": [
+            {
+              "label": "",
+              "price": 145
+            }
+          ],
+          "image": "assets/dishes/tart-nut.jpg"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 119
+            }
+          ],
+          "image": "assets/dishes/tarts.jpg",
+          "name": "Тарти"
+        },
+        {
+          "image": "assets/dishes/quiche.jpg",
+          "variants": [
+            {
+              "price": 189,
+              "label": ""
+            }
+          ],
+          "name": "Кіш з лососем"
+        },
+        {
+          "name": "Яблуко (мусовий десерт)",
+          "variants": [
+            {
+              "label": "",
+              "price": 185
+            }
+          ],
+          "image": "assets/dishes/apple.jpg"
+        },
+        {
+          "name": "НЕ Снікерс",
+          "image": "assets/dishes/not-snickers.jpg",
+          "variants": [
+            {
+              "label": "",
+              "price": 159
+            }
+          ]
+        },
+        {
+          "image": "assets/dishes/bar.jpg",
+          "variants": [
+            {
+              "price": 122,
+              "label": ""
+            }
+          ],
+          "name": "Батончик шоколадний"
+        },
+        {
+          "variants": [
+            {
+              "price": 137,
+              "label": ""
+            }
+          ],
+          "image": "assets/dishes/eclair.jpg",
+          "name": "Еклер класичний"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 109
+            }
+          ],
+          "image": "assets/dishes/eclair-citron.jpg",
+          "name": "Еклер цитрон"
+        },
+        {
+          "name": "Шу з лісовими ягодами",
+          "variants": [
+            {
+              "label": "",
+              "price": 137
+            }
+          ],
+          "image": "assets/dishes/choux.jpg"
+        },
+        {
+          "name": "Чіа-пудинг",
+          "image": "assets/dishes/chia.jpg",
+          "variants": [
+            {
+              "price": 205,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "класичний",
+              "price": 165
+            },
+            {
+              "price": 179,
+              "label": "фісташковий"
+            }
+          ],
+          "name": "Трайфл",
+          "image": "assets/dishes/trifle.jpg"
+        },
+        {
+          "image": "assets/dishes/macaron.jpg",
+          "variants": [
+            {
+              "label": "малий",
+              "price": 85
+            },
+            {
+              "label": "великий",
+              "price": 109
+            }
+          ],
+          "name": "Макарон"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 135
+            }
+          ],
+          "name": "Мотті"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 129
+            }
+          ],
+          "name": "Вупі пай"
+        },
+        {
+          "image": "assets/dishes/cookie-red.jpg",
+          "variants": [
+            {
+              "label": "класичний",
+              "price": 115
+            },
+            {
+              "label": "червоний оксамит",
+              "price": 132
+            }
+          ],
+          "name": "Кукіс"
+        },
+        {
+          "name": "Кекс шоколадний",
+          "image": "assets/dishes/cupcake-choco.jpg",
+          "variants": [
+            {
+              "price": 119,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Кекс банановий",
+          "image": "assets/dishes/cupcake-banana.jpg",
+          "variants": [
+            {
+              "price": 129,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 129,
+              "label": ""
+            }
+          ],
+          "name": "Кекс на заквасці"
+        },
+        {
+          "name": "Булка шоколадна",
+          "image": "assets/dishes/bun-choco.jpg",
+          "variants": [
+            {
+              "price": 149,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 135,
+              "label": ""
+            }
+          ],
+          "name": "Барні"
+        },
+        {
+          "name": "Мурашник",
+          "variants": [
+            {
+              "label": "",
+              "price": 72
+            }
+          ]
+        },
+        {
+          "name": "Горішки зі згущеним молоком",
+          "image": "assets/dishes/nuts.jpg",
+          "variants": [
+            {
+              "label": "",
+              "price": 57
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 67,
+              "label": ""
+            }
+          ],
+          "name": "Горішки з начинкою"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 119
+            }
+          ],
+          "name": "Трубочки зі згущеним молоком",
+          "image": "assets/dishes/tubes.jpg"
+        },
+        {
+          "variants": [
+            {
+              "price": 99,
+              "label": ""
+            }
+          ],
+          "name": "Трубочка"
+        },
+        {
+          "name": "Вафельний торт",
+          "variants": [
+            {
+              "price": 99,
+              "label": ""
+            }
+          ],
+          "image": "assets/dishes/wafer-cake.jpg"
+        },
+        {
+          "variants": [
+            {
+              "price": 75,
+              "label": ""
+            }
+          ],
+          "name": "Пряник-серце",
+          "image": "assets/dishes/gingerbread.jpg"
+        },
+        {
+          "variants": [
+            {
+              "price": 205,
+              "label": ""
+            }
+          ],
+          "name": "Десерт-кейкпопс"
+        },
+        {
+          "name": "Банан у кокосі",
+          "variants": [
+            {
+              "label": "",
+              "price": 215
+            }
+          ]
+        }
+      ],
+      "icon": "🍰",
+      "name": "Десерти"
+    },
+    {
+      "name": "Напої",
+      "icon": "🥤",
+      "id": "drinks",
+      "description": "Газовані напої, соки, вода та комбуча",
+      "items": [
+        {
+          "name": "Вода без газу",
+          "variants": [
+            {
+              "price": 46,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Coca-Cola (скло)",
+          "variants": [
+            {
+              "label": "",
+              "price": 69
+            }
+          ]
+        },
+        {
+          "name": "Schweppes (скло)",
+          "variants": [
+            {
+              "label": "",
+              "price": 69
+            }
+          ]
+        },
+        {
+          "name": "Coca-Cola / Fanta / Sprite",
+          "variants": [
+            {
+              "price": 65,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 65
+            }
+          ],
+          "name": "Напої в банці"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 105
+            }
+          ],
+          "name": "Red Bull"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 65
+            }
+          ],
+          "name": "Fuze Tea"
+        },
+        {
+          "name": "Cappy",
+          "variants": [
+            {
+              "label": "",
+              "price": 65
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 39
+            }
+          ],
+          "name": "Capri-Sun"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 49
+            }
+          ],
+          "name": "Jaffa"
+        },
+        {
+          "name": "Комбуча",
+          "variants": [
+            {
+              "price": 105,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 139
+            }
+          ],
+          "name": "Восток"
+        },
+        {
+          "variants": [
+            {
+              "price": 99,
+              "label": ""
+            }
+          ],
+          "name": "Шепіт"
+        }
+      ]
+    },
+    {
+      "description": "Батончики, Kinder, жуйки та протеїн",
+      "id": "snacks",
+      "icon": "🍬",
+      "items": [
+        {
+          "name": "Snickers / Twix / Mars",
+          "variants": [
+            {
+              "label": "",
+              "price": 55
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 58
+            }
+          ],
+          "name": "Bounty"
+        },
+        {
+          "name": "KitKat",
+          "variants": [
+            {
+              "label": "",
+              "price": 58
+            }
+          ]
+        },
+        {
+          "name": "Milka Oreo",
+          "variants": [
+            {
+              "price": 55,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Kinder Bueno",
+          "variants": [
+            {
+              "price": 68,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Kinder Chocolate",
+          "variants": [
+            {
+              "price": 75,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 59,
+              "label": ""
+            }
+          ],
+          "name": "Kinder Country"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 57
+            }
+          ],
+          "name": "Kinder Молочний ломтик"
+        },
+        {
+          "name": "Kinder Бегемотики",
+          "variants": [
+            {
+              "label": "",
+              "price": 57
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 99,
+              "label": ""
+            }
+          ],
+          "name": "Kinder Сюрприз"
+        },
+        {
+          "name": "Kinder Joy",
+          "variants": [
+            {
+              "label": "",
+              "price": 105
+            }
+          ]
+        },
+        {
+          "name": "Яйце-сюрприз з іграшкою",
+          "variants": [
+            {
+              "label": "",
+              "price": 135
+            }
+          ]
+        },
+        {
+          "name": "Яйце-сюрприз Stranger Things",
+          "variants": [
+            {
+              "price": 145,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 125
+            }
+          ],
+          "name": "Лабубу"
+        },
+        {
+          "variants": [
+            {
+              "price": 54,
+              "label": ""
+            }
+          ],
+          "name": "Go On Energy"
+        },
+        {
+          "name": "Мікс горіхів",
+          "variants": [
+            {
+              "price": 105,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 87,
+              "label": ""
+            }
+          ],
+          "name": "Протеїнове печиво"
+        },
+        {
+          "variants": [
+            {
+              "price": 50,
+              "label": ""
+            }
+          ],
+          "name": "Мармелад «Око»"
+        },
+        {
+          "variants": [
+            {
+              "price": 75,
+              "label": ""
+            }
+          ],
+          "name": "Льодяник"
+        },
+        {
+          "name": "Фігурна цукерка",
+          "variants": [
+            {
+              "price": 89,
+              "label": "мала"
+            },
+            {
+              "price": 139,
+              "label": "велика"
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 39
+            }
+          ],
+          "name": "Orbit"
+        },
+        {
+          "name": "Протеїновий батончик 33%",
+          "variants": [
+            {
+              "price": 89,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Go On Protein",
+          "variants": [
+            {
+              "label": "",
+              "price": 65
+            }
+          ]
+        },
+        {
+          "name": "Протеїновий Dubai bar",
+          "variants": [
+            {
+              "label": "",
+              "price": 115
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 105
+            }
+          ],
+          "name": "FitWin Crunch"
+        },
+        {
+          "name": "Space Bite",
+          "variants": [
+            {
+              "label": "",
+              "price": 105
+            }
+          ]
+        },
+        {
+          "name": "Space протеїновий",
+          "variants": [
+            {
+              "price": 135,
+              "label": "матча / фісташка"
+            },
+            {
+              "label": "інші смаки",
+              "price": 115
+            }
+          ]
+        },
+        {
+          "name": "Space шоколад",
+          "variants": [
+            {
+              "price": 145,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "name": "Солодощі та снеки"
+    },
+    {
+      "icon": "➕",
+      "name": "Добавки",
+      "id": "extras",
+      "description": "Зробіть напій саме таким, як любите",
+      "items": [
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 8
+            }
+          ],
+          "name": "Сироп"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 29
+            }
+          ],
+          "name": "Збиті вершки"
+        },
+        {
+          "variants": [
+            {
+              "label": "20 мл",
+              "price": 17
+            }
+          ],
+          "name": "Вершки"
+        },
+        {
+          "name": "Маршмелоу",
+          "variants": [
+            {
+              "label": "",
+              "price": 25
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 17,
+              "label": ""
+            }
+          ],
+          "name": "Додаткова порція еспресо"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 10
+            }
+          ],
+          "name": "Декаф"
+        },
+        {
+          "name": "Молоко звичайне",
+          "variants": [
+            {
+              "price": 8,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Молоко безлактозне",
+          "variants": [
+            {
+              "price": 10,
+              "label": ""
+            },
+            {
+              "price": 18,
+              "label": "400 мл"
+            }
+          ]
+        },
+        {
+          "name": "Молоко соєве",
+          "variants": [
+            {
+              "price": 15,
+              "label": "50 г"
+            }
+          ]
+        },
+        {
+          "name": "Alpro",
+          "variants": [
+            {
+              "price": 65,
+              "label": "400 мл"
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 12,
+              "label": ""
+            }
+          ],
+          "name": "Лимон"
+        },
+        {
+          "name": "Апельсин",
+          "variants": [
+            {
+              "price": 12,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Сицилійський апельсин",
+          "variants": [
+            {
+              "label": "",
+              "price": 19
+            }
+          ]
+        },
+        {
+          "name": "Мед",
+          "variants": [
+            {
+              "label": "",
+              "price": 20
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 30
+            }
+          ],
+          "name": "Сир"
+        },
+        {
+          "variants": [
+            {
+              "price": 10,
+              "label": ""
+            }
+          ],
+          "name": "Склянка з собою"
+        }
+      ]
+    },
+    {
+      "name": "Сувеніри Route 66",
+      "items": [
+        {
+          "variants": [
+            {
+              "price": 680,
+              "label": ""
+            }
+          ],
+          "name": "Чашка «V8 мотор»"
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 650
+            }
+          ],
+          "name": "Чашка «Жук-машинка»"
+        },
+        {
+          "name": "Чашка залізна Route 66",
+          "variants": [
+            {
+              "price": 490,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 480
+            }
+          ],
+          "name": "Запальничка Route 66"
+        },
+        {
+          "name": "Маска",
+          "variants": [
+            {
+              "price": 319,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "price": 249,
+              "label": ""
+            }
+          ],
+          "name": "Брелок «Щит»"
+        },
+        {
+          "name": "Брелок Route 66",
+          "variants": [
+            {
+              "label": "",
+              "price": 149
+            }
+          ]
+        },
+        {
+          "name": "Брелок пластиковий",
+          "variants": [
+            {
+              "price": 85,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "variants": [
+            {
+              "label": "",
+              "price": 25
+            }
+          ],
+          "name": "Стікери"
+        }
+      ],
+      "icon": "🛣️",
+      "description": "Забери частинку дороги з собою",
+      "id": "merch"
+    }
+  ]
+}

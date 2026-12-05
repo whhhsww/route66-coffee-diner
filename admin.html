@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QGIWJDifg/J77wfKL+HBVWB/C5JCX5z7F1dugdi7pbM=' 'sha256-0t6bEyQiOG1yfgG9FkTZmdIIXuq81Si4eCLuHPAGGdU=' 'sha256-tOHlVPIAY7ImEBzTbYWuAJUNDZCh0YDO0uYRSU5fZxs=' https://www.gstatic.com https://www.google.com https://www.youtube.com https://s.ytimg.com https://cdnjs.cloudflare.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; connect-src 'self' https://*.googleapis.com https://www.google.com https://www.gstatic.com https://api.github.com https://www.youtube.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://recaptcha.google.com https://sswws-bb591.firebaseapp.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display="none"}}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Адмін-панель — Route 66 Coffee Diner</title>
+  <link rel="icon" href="assets/logo.svg?v=mxaiuvvv" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css?v=mxaiuvvv">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<script>(function(){var V='mxaiuvvv',busy=false;function check(){if(busy||document.hidden)return;if(document.body&&document.body.classList.contains('editing'))return;busy=true;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;t=(t||'').trim();if(!t||t===V)return;var u=new URL(location.href);if(u.searchParams.get('v')===t)return;u.searchParams.set('v',t);location.replace(u.toString());}).catch(function(){busy=false;});}try{check();document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);setInterval(check,60000);}catch(e){}})();</script>
+</head>
+<body>
+  <!-- ВХІД -->
+  <section class="login" id="loginView">
+    <form class="login-card" id="loginForm" novalidate>
+      <img src="assets/logo.svg?v=mxaiuvvv" alt="" width="72" height="74">
+      <h1>Адмін-панель</h1>
+      <p class="muted">Route 66 Coffee Diner</p>
+      <label>Пошта<input type="email" id="lEmail" autocomplete="username" required></label>
+      <label>Пароль<input type="password" id="lPass" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Увійти</button>
+      <button class="link" type="button" id="forgot">Забули пароль?</button>
+      <p class="err" id="loginErr" role="alert"></p>
+      <p class="muted small" id="fbState">Підключення до бази…</p>
+    </form>
+  </section>
+
+  <!-- ПАНЕЛЬ -->
+  <div class="app" id="appView" hidden>
+    <header class="top">
+      <button class="icon-btn burger" id="sideToggle" type="button" aria-label="Меню розділів">☰</button>
+      <div class="brand"><img src="assets/logo.svg?v=mxaiuvvv" alt="" width="36" height="37"><b>Route 66</b><span>адмін-панель</span></div>
+      <div class="top-right">
+        <span class="user" id="userEmail"></span>
+        <a class="btn btn-sec btn-sm" href="./" target="_blank" rel="noopener">Відкрити сайт ↗</a>
+        <button class="btn btn-sec btn-sm" id="changePass" type="button">🔑 Змінити пароль</button>
+        <button class="btn btn-sec btn-sm" id="logout" type="button">Вийти</button>
+      </div>
+    </header>
+
+    <nav class="side" id="side">
+      <button class="tab active" type="button" data-tab="overview">📊 Огляд</button>
+      <button class="tab" type="button" data-tab="menu">☕ Меню і ціни</button>
+      <button class="tab" type="button" data-tab="reviews">⭐ Відгуки <span class="count" id="revCount" hidden></span></button>
+      <button class="tab" type="button" data-tab="settings">📍 Контакти і тексти</button>
+      <button class="tab" type="button" data-tab="sections">🧩 Розділи сайту</button>
+      <button class="tab" type="button" data-tab="backup">💾 Резервна копія</button>
+      <button class="tab" type="button" data-tab="account">🔑 Пароль</button>
+    </nav>
+
+    <main class="main">
+      <!-- ОГЛЯД -->
+      <section class="pane" id="pane-overview">
+        <h2>Огляд</h2>
+        <div class="cards" id="statCards"></div>
+        <div class="grid2">
+          <div class="box"><h3>Останні відгуки</h3><div id="lastReviews"></div></div>
+          <div class="box"><h3>Швидкі дії</h3>
+            <div class="quick">
+              <button class="btn" type="button" data-go="menu" data-new="item">+ Додати страву</button>
+              <button class="btn btn-sec" type="button" data-go="menu">Змінити ціни</button>
+              <button class="btn btn-sec" type="button" data-go="settings">Оголошення на сайті</button>
+              <button class="btn btn-sec" type="button" data-go="reviews">Відповісти на відгуки</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- МЕНЮ -->
+      <section class="pane" id="pane-menu" hidden>
+        <div class="pane-head">
+          <h2>Меню і ціни</h2>
+          <div class="row">
+            <input type="search" id="mSearch" placeholder="🔍 Пошук страви по всьому меню…">
+            <button class="btn" id="addItem" type="button">+ Нова страва</button>
+          </div>
+        </div>
+        <div class="menu-grid">
+          <aside class="cats box">
+            <div class="cats-head"><h3>Категорії</h3><button class="btn btn-sec btn-sm" id="addCat" type="button">+ Категорія</button></div>
+            <ul id="catList"></ul>
+            <div class="bulk">
+              <b>Масова зміна цін</b>
+              <div class="row"><select id="bulkCat"></select></div>
+              <div class="row"><input type="number" id="bulkPct" placeholder="% (10 або -5)" step="1"><button class="btn btn-sec btn-sm" id="bulkApply" type="button">Застосувати</button></div>
+            </div>
+          </aside>
+          <div class="items box">
+            <div class="cat-edit" id="catEdit"></div>
+            <div id="itemList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ВІДГУКИ -->
+      <section class="pane" id="pane-reviews" hidden>
+        <div class="pane-head">
+          <h2>Відгуки</h2>
+          <div class="row">
+            <select id="revFilter"><option value="all">Усі</option><option value="visible">Опубліковані</option><option value="hidden">Приховані</option><option value="noreply">Без відповіді</option></select>
+            <button class="btn btn-sec btn-sm" id="revReload" type="button">↻ Оновити</button>
+          </div>
+        </div>
+        <p class="muted">Нові відгуки зʼявляються на сайті одразу. Тут можна приховати, видалити або відповісти від імені закладу.</p>
+        <div id="revList"></div>
+      </section>
+
+      <!-- НАЛАШТУВАННЯ -->
+      <section class="pane" id="pane-settings" hidden>
+        <div class="pane-head"><h2>Контакти і тексти</h2><button class="btn" id="saveSettings" type="button">Зберегти</button></div>
+        <form class="form box" id="settingsForm">
+          <fieldset><legend>Оголошення</legend>
+            <label class="wide">Смужка вгорі сайту<input name="announcement" placeholder="напр.: −20% на лате до 12:00! (порожньо — не показувати)"></label>
+          </fieldset>
+          <fieldset><legend>Тексти</legend>
+            <label class="wide">Слоган на головній<input name="tagline"></label>
+            <label class="wide">Текст «Про нас»<textarea name="about" rows="3"></textarea></label>
+          </fieldset>
+          <fieldset><legend>Контакти</legend>
+            <label>Адреса<input name="address"></label>
+            <label>Посилання на карту<input name="mapUrl" placeholder="https://maps.app.goo.gl/…"></label>
+            <label>Телефон<input name="phone" placeholder="+380 …"></label>
+            <label>Години роботи<input name="hours"></label>
+            <label>Instagram<input name="instagram" placeholder="@назва або посилання"></label>
+            <label>Telegram<input name="telegram" placeholder="@канал або посилання"></label>
+            <label class="wide">Facebook<input name="facebook"></label>
+          </fieldset>
+          <fieldset><legend>Кольори сайту</legend>
+            <p class="muted wide">Впишіть код кольору (напр. <b>#b00229</b>) або натисніть «🎨 Панель» і виберіть колір пальцем. Потім — «Зберегти».</p>
+            <div class="cp wide" data-name="colorRed">
+              <div class="cp-label">Червоний (меню, кнопки, шашечки)</div>
+              <div class="cp-top">
+                <button class="cp-swatch" type="button" aria-label="Відкрити панель кольору"></button>
+                <input class="cp-hex" name="colorRed" value="#b00229" data-def="#b00229" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Код кольору">
+                <button class="btn btn-sec btn-sm cp-toggle" type="button">🎨 Панель</button>
+              </div>
+              <div class="cp-panel" hidden>
+                <div class="cp-sv"><div class="cp-sv-dot"></div></div>
+                <input class="cp-hue" type="range" min="0" max="360" step="1" aria-label="Відтінок">
+                <div class="cp-presets"></div>
+              </div>
+            </div>
+            <div class="cp wide" data-name="colorAccent">
+              <div class="cp-label">Акцентний (шапка, «Про нас»)</div>
+              <div class="cp-top">
+                <button class="cp-swatch" type="button" aria-label="Відкрити панель кольору"></button>
+                <input class="cp-hex" name="colorAccent" value="#b84a0e" data-def="#b84a0e" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Код кольору">
+                <button class="btn btn-sec btn-sm cp-toggle" type="button">🎨 Панель</button>
+              </div>
+              <div class="cp-panel" hidden>
+                <div class="cp-sv"><div class="cp-sv-dot"></div></div>
+                <input class="cp-hue" type="range" min="0" max="360" step="1" aria-label="Відтінок">
+                <div class="cp-presets"></div>
+              </div>
+            </div>
+            <div class="cp wide" data-name="colorFooter">
+              <div class="cp-label">Низ сайту (контакти)</div>
+              <div class="cp-top">
+                <button class="cp-swatch" type="button" aria-label="Відкрити панель кольору"></button>
+                <input class="cp-hex" name="colorFooter" value="#b00229" data-def="#b00229" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Код кольору">
+                <button class="btn btn-sec btn-sm cp-toggle" type="button">🎨 Панель</button>
+              </div>
+              <div class="cp-panel" hidden>
+                <div class="cp-sv"><div class="cp-sv-dot"></div></div>
+                <input class="cp-hue" type="range" min="0" max="360" step="1" aria-label="Відтінок">
+                <div class="cp-presets"></div>
+              </div>
+            </div>
+            <label class="wide"><button class="btn btn-sec" type="button" id="resetColors">↺ Повернути стандартні кольори</button></label>
+          </fieldset>
+          <fieldset><legend>Музика сайту</legend>
+            <p class="muted wide">На сайті зʼявиться кнопка 🎵 — гість сам вмикає музику. Файл MP3 до 15 МБ, посилання на YouTube або пряме посилання на .mp3 (Spotify не підходить).</p>
+            <label class="wide">Назва треку <span class="muted">(необовʼязково)</span><input name="musicTitle" maxlength="80" placeholder="напр.: Elvis — Blue Suede Shoes"></label>
+            <label class="wide">Посилання на музику<input name="music" id="musicField" placeholder="https://youtu.be/… або https://….mp3 — чи завантажте файл нижче" spellcheck="false"></label>
+            <label class="wide">Гучність музики на сайті: <b id="musicVolVal">60%</b><input type="range" name="musicVolume" id="musicVol" min="5" max="100" step="5" value="60" data-def="60"></label>
+            <div class="wide music-row">
+              <label class="btn btn-sm">🎵 Завантажити файл<input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.ogg,.wav" hidden></label>
+              <button class="btn btn-sec btn-sm" type="button" id="musicTest">▶ Прослухати</button>
+              <button class="btn btn-sm" type="button" id="musicSave">💾 Зберегти музику</button>
+              <button class="link" type="button" id="musicClear">Прибрати музику</button>
+              <span class="muted small" id="musicState"></span>
+            </div>
+            <audio id="musicPrev" controls hidden class="wide"></audio>
+          </fieldset>
+          <fieldset><legend>Сайт</legend>
+            <label class="wide">Адреса сайту (для QR-коду)<input name="siteUrl" placeholder="https://route66.in.ua"></label>
+          </fieldset>
+        </form>
+      </section>
+
+      <!-- РОЗДІЛИ -->
+      <section class="pane" id="pane-sections" hidden>
+        <div class="pane-head"><h2>Розділи сайту</h2><button class="btn" id="saveSections" type="button">Зберегти</button></div>
+        <p class="muted">Вимкніть розділ — і він зникне з сайту та з навігації. Меню й контакти вимкнути не можна.</p>
+        <div class="toggles box" id="sectionToggles"></div>
+      </section>
+
+      <!-- РЕЗЕРВНА КОПІЯ -->
+      <section class="pane" id="pane-backup" hidden>
+        <h2>Резервна копія</h2>
+        <div class="box">
+          <p>Завантажте копію меню, налаштувань і відгуків у файл. З файлу можна відновити меню, якщо щось пішло не так.</p>
+          <div class="row">
+            <button class="btn" id="exportAll" type="button">⬇ Завантажити копію</button>
+            <label class="btn btn-sec">⬆ Відновити меню з файлу<input type="file" id="importMenu" accept="application/json" hidden></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАРОЛЬ -->
+      <section class="pane" id="pane-account" hidden>
+        <h2>Пароль</h2>
+        <div class="box">
+          <p>Натисніть кнопку — на вашу пошту прийде лист із посиланням для зміни пароля.</p>
+          <button class="btn" id="resetPass" type="button">Надіслати лист для зміни пароля</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- панель незбережених змін меню -->
+    <div class="savebar" id="saveBar" hidden>
+      <span>Є незбережені зміни в меню</span>
+      <button class="btn btn-sec btn-sm" id="discard" type="button">Скасувати</button>
+      <button class="btn btn-sm" id="saveMenu" type="button">Зберегти зміни</button>
+    </div>
+  </div>
+
+  <!-- ВІКНО СТРАВИ -->
+  <div class="modal" id="itemModal" hidden>
+    <form class="modal-card" id="itemForm" novalidate>
+      <button class="modal-x" type="button" data-close aria-label="Закрити">✕</button>
+      <h3 id="itemTitle">Страва</h3>
+      <div class="item-form">
+        <div class="photo-col">
+          <div class="photo" id="photoPrev" title="Перетягніть фото сюди або натисніть"><span>без фото</span></div>
+          <label class="btn btn-sm" id="uploadPhoto">📷 Завантажити фото<input type="file" id="photoFile" accept="image/*" hidden></label>
+          <p class="muted small drop-hint">з галереї телефону або файл з ПК — можна просто перетягнути фото на рамку вище</p>
+          <button class="btn btn-sec btn-sm" type="button" id="pickPhoto">🖼 Готові фото сайту</button>
+          <input name="image" placeholder="або посилання на фото">
+          <button class="link" type="button" id="clearPhoto">Прибрати фото</button>
+        </div>
+        <div class="fields">
+          <label>Назва<input name="name" required maxlength="80"></label>
+          <label>Опис <span class="muted">(необовʼязково)</span><input name="desc" maxlength="160"></label>
+          <div class="row2">
+            <label>Категорія<select name="cat"></select></label>
+            <label>Позначка<select name="badge"><option value="">— без позначки</option><option>новинка</option><option>хіт</option><option>сезон</option></select></label>
+          </div>
+          <div class="variants-edit">
+            <b>Ціни</b> <span class="muted small">(обʼєм можна не вказувати, якщо ціна одна)</span>
+            <div id="varRows"></div>
+            <button class="link" type="button" id="addVar">+ ще обʼєм / ціна</button>
+          </div>
+          <label class="check"><input type="checkbox" name="hidden"> Немає в наявності (сховати з сайту)</label>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-danger btn-sm" type="button" id="delItem">Видалити</button>
+        <span class="grow"></span>
+        <button class="btn btn-sec" type="button" data-close>Скасувати</button>
+        <button class="btn" type="submit">Готово</button>
+      </div>
+      <p class="err" id="itemErr"></p>
+    </form>
+  </div>
+
+  <!-- ГАЛЕРЕЯ -->
+  <div class="modal" id="galleryModal" hidden>
+    <div class="modal-card wide">
+      <button class="modal-x" type="button" data-close aria-label="Закрити">✕</button>
+      <h3>Галерея фото страв</h3>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/fb.js?v=mxaiuvvv"></script>
+  <script src="js/admin.js?v=mxaiuvvv"></script>
+</body>
+</html>
